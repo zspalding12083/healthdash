@@ -252,7 +252,7 @@ so a saved copy keeps the rule).
 ## Running it
 
 - **Install**: `deploy/install.sh` (Linux server) or `python3 -m healthdash service install` (Mac).
-- **Update**: `deploy/sync.sh push` runs the tests, copies the code, restarts every dashboard on the
+- **Update** (`docs/UPDATING.md`): `git pull`, then `deploy/sync.sh push`, which runs the tests, copies the code, restarts every dashboard on the
   server and checks they're up.
 - **Back up**: one file with everything (`healthdash/backup.py`): **Accounts → Download a backup**
   (`GET /api/backup/all`, streamed), `python3 -m healthdash backup`, or `deploy/sync.sh archive`. Check with

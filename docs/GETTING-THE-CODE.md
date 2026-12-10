@@ -65,6 +65,11 @@ git pull
 python3 -m healthdash service install              # restart with the new code
 ```
 
+## Updating, in full
+
+The short versions above are enough most of the time. [Updating](UPDATING.md) has the whole routine:
+checking for an update, a Linux server, what an update does to your records, and going back.
+
 ## Before every update: make a backup
 
 Open the dashboard, **👤 Accounts → Backup → Download a backup**, and keep the file. Or in

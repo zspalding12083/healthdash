@@ -198,6 +198,7 @@ the Mac (macOS offers to install the command line tools the first time) is new e
 - Data lives in `~/Library/Application Support/healthdash`, the log in `~/Library/Logs/healthdash.log`.
 - `python3 -m healthdash service status` and `service uninstall` (your data is kept).
 - The service runs the code from this folder, so after `git pull` (or a new ZIP) run `service install` again to restart it.
+  Step by step: **[Updating](docs/UPDATING.md)**.
 - Back up first: **👤 Accounts → Download a backup**, or `python3 -m healthdash backup --out ~/Documents`.
 
 ## Install on Linux (a Raspberry Pi or other server)
@@ -279,6 +280,17 @@ sudo systemctl restart healthdash
 If the folder's drive isn't connected, the dashboard says so and files can't be opened or added
 until it is. The database itself stays in the data folder; `deploy/sync.sh backup` still copies
 everything.
+
+## Updating
+
+Back up, get the new code, restart, reload the page. Your records stay where they are and the
+database upgrades itself. Step by step for a Mac (ZIP, GitHub Desktop or git) and a Linux server,
+plus how to go back: **[docs/UPDATING.md](docs/UPDATING.md)**.
+
+```bash
+git pull && python3 -m healthdash service install     # Mac
+git pull && deploy/sync.sh push                       # Linux server, from the records computer
+```
 
 ## Backups and moving to a new computer
 
