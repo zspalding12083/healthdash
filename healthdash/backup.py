@@ -17,7 +17,7 @@ a chosen files folder (storage.py makes it again) and the records folder on the 
 
 Restoring checks the whole file first, then puts everyone back in the data-folder layout (`--files`
 for the main person, <data folder>/people/<id>/ for the rest). A files folder chosen on the old
-computer (Accounts -> Where records are kept) is forgotten, since it may not exist on this one;
+computer (Settings -> Where records are kept) is forgotten, since it may not exist on this one;
 choose it again after. Whatever is in the data folder already is moved to
 <data folder>/before-restore-<time>/, never deleted. Stop the dashboard before restoring.
 
@@ -397,12 +397,12 @@ def restore(archive, db, files, yes=False, ask=input, check=False, out=print):
             with contextlib.suppress(sqlite3.Error):
                 row = con.execute("SELECT value FROM setting WHERE key='files_folder'").fetchone()
                 had = row[0] if row and row[0] else None
-                con.execute("DELETE FROM setting WHERE key='files_folder'")
+                con.execute("DELETE FROM setting WHERE key IN ('files_folder', 'backup_folder')")
                 con.commit()
         out(f'Restored into {state}.' + (f' Before: {aside}' if os.path.isdir(aside) else ''))
         if had:
             out(f'On the old computer the files were kept in {had}. They are in the data folder now; to '
-                'keep them elsewhere again, use Accounts -> Where records are kept.')
+                'keep them elsewhere again, use Settings -> Where records are kept.')
         out('Start the dashboard again.')
         return 0
     finally:

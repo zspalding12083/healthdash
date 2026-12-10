@@ -15,6 +15,26 @@ Version numbers look like `1.2.3`:
 Lines marked **Before updating** say anything to do beyond the usual steps (for example a new
 package to install).
 
+## 1.1.0 (2026-12-10)
+
+- **⚙ Settings**, a new button at the top, gathers the dashboard's settings in one window:
+  - **Sections:** turn tabs on and off (for example, hide Vaccines or Home readings if you don't
+    use them). The records are kept and still turn up in search.
+  - **Backups:** when the last backup was made, a button to download one, and **automatic backups**
+    every day, week or month into a folder you choose, keeping the newest few, each checked once
+    written. **Back up now** makes one at once, and the kept ones can be downloaded from the list.
+  - **Where things are kept:** the data folder, the database, and the folder for the original
+    files (this moved here from Accounts).
+  - **About:** the version.
+- **Easier to read, and usable with a keyboard and screen readers** (WCAG 2.2 AA):
+  - darker grey text, so all text has enough contrast in light and dark mode;
+  - slightly larger text;
+  - visible borders on fields and buttons;
+  - a clear focus outline;
+  - every field labelled;
+  - entries and rows open with Enter;
+  - a "Skip to the records" link.
+
 ## 1.0.0 (2026-12-10)
 
 The first numbered version. It holds everything built so far:

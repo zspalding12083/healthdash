@@ -8,35 +8,35 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' role='img' aria-labelledby='title'%3E%0A%3Ctitle id='title'%3EZS Tech favicon%3C/title%3E%0A%3Crect x='0' y='0' width='120' height='120' rx='25' fill='%230B1F3A'/%3E%3Cpath d='M16 88 L43 64 L54 74 L76 51 L104 83' fill='none' stroke='%23FFFFFF' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M76 13 L91 29 L76 45 L61 29 Z' fill='%23FFD60A'/%3E%0A%3C/svg%3E">
 <style>
 :root{
-  --bg:#f5f6f4;--panel:#fff;--ink:#1d2421;--ink2:#56605b;--ink3:#8a938e;--line:#e2e5e1;--line2:#eef0ed;
+  --bg:#f5f6f4;--panel:#fff;--ink:#1d2421;--ink2:#48524d;--ink3:#59635e;--line:#e2e5e1;--field:#7b8580;--on-accent:#fff;--line2:#eef0ed;
   --accent:#256c6c;--accent-soft:#e3f0ef;--warn:#a5521b;--warn-soft:#fbeee4;--bad:#b3261e;--bad-soft:#fbe9e7;
   --ok:#2f6b2f;--ok-soft:#e7f2e5;
-  --c-enc:#2f5f9e;--c-test:#7a4fa0;--c-proc:#b3261e;--c-med:#2f7a4a;--c-img:#9c6a12;--c-vax:#0e7c86;--c-fin:#6b6b6b;--c-life:#c2417a;
+  --c-enc:#2f5f9e;--c-test:#7a4fa0;--c-proc:#b3261e;--c-med:#286b3f;--c-img:#80560b;--c-vax:#0a6670;--c-fin:#5f5f5f;--c-life:#a3305f;
   --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#141817;--panel:#1c2120;--ink:#e6ebe8;--ink2:#a9b3ae;--ink3:#77817c;--line:#2c3331;--line2:#232927;
+  --bg:#141817;--panel:#1c2120;--ink:#e6ebe8;--ink2:#b9c2bd;--ink3:#a0aaa5;--line:#2c3331;--field:#79837e;--on-accent:#0c1514;--line2:#232927;
   --accent:#6fbdbb;--accent-soft:#1f3534;--warn:#e19a62;--warn-soft:#3a2a1e;--bad:#f08a80;--bad-soft:#3a201d;
   --ok:#8fcf8a;--ok-soft:#1f3320;
   --c-enc:#79a6e0;--c-test:#bb98dc;--c-proc:#f08a80;--c-med:#7fcf98;--c-img:#e0b45c;--c-vax:#5cc8d0;--c-fin:#a0a0a0;--c-life:#f08ab8;
   --shadow:none;
 }}
 :root[data-theme=dark]{
-  --bg:#141817;--panel:#1c2120;--ink:#e6ebe8;--ink2:#a9b3ae;--ink3:#77817c;--line:#2c3331;--line2:#232927;
+  --bg:#141817;--panel:#1c2120;--ink:#e6ebe8;--ink2:#b9c2bd;--ink3:#a0aaa5;--line:#2c3331;--field:#79837e;--on-accent:#0c1514;--line2:#232927;
   --accent:#6fbdbb;--accent-soft:#1f3534;--warn:#e19a62;--warn-soft:#3a2a1e;--bad:#f08a80;--bad-soft:#3a201d;
   --ok:#8fcf8a;--ok-soft:#1f3320;
   --c-enc:#79a6e0;--c-test:#bb98dc;--c-proc:#f08a80;--c-med:#7fcf98;--c-img:#e0b45c;--c-vax:#5cc8d0;--c-fin:#a0a0a0;--c-life:#f08ab8;
   --shadow:none;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--accent)}
 button,input,select,textarea{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
 .bar{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .brand{font-weight:650;font-size:17px;white-space:nowrap}
-.brand small{display:block;font-weight:400;font-size:12px;color:var(--ink3)}
-#q{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.brand small{display:block;font-weight:400;font-size:13px;color:var(--ink3)}
+#q{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--field);border-radius:8px;background:var(--bg)}
 #q:focus{outline:2px solid var(--accent);outline-offset:-1px}
 nav{max-width:1200px;margin:0 auto;padding:0 10px;display:flex;flex-wrap:wrap;gap:0 2px}
 /* phones: one row that scrolls sideways, faded at the edge so it's clear there are more tabs */
@@ -45,40 +45,40 @@ nav button{border:0;background:none;padding:9px 11px;border-bottom:2px solid tra
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 nav .sep{flex:1}
 nav .fin{color:var(--ink3)}
-.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--warn-soft);color:var(--warn);font-size:11px;font-weight:600;text-align:center;margin-left:4px}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:600;text-align:center;margin-left:4px}
 main{max-width:1200px;margin:0 auto;padding:16px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
 h2{font-size:16px;margin:0 0 12px}
 h3{font-size:14px;margin:16px 0 8px;color:var(--ink2)}
-.muted{color:var(--ink3)}.small{font-size:13px}
+.muted{color:var(--ink3)}.small{font-size:14px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
 .tile b{display:block;font-size:22px;font-weight:650}
-.tile span{color:var(--ink3);font-size:13px}
+.tile span{color:var(--ink3);font-size:14px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:4px 11px;cursor:pointer;font-size:13px;color:var(--ink2)}
+.chip{border:1px solid var(--field);background:var(--panel);border-radius:16px;padding:4px 11px;cursor:pointer;font-size:14px;color:var(--ink2)}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
-select.f{padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.tl-year{font-weight:650;font-size:13px;color:var(--ink3);margin:18px 0 6px;letter-spacing:.04em}
+select.f{padding:5px 8px;border:1px solid var(--field);border-radius:8px;background:var(--panel)}
+.tl-year{font-weight:650;font-size:14px;color:var(--ink3);margin:18px 0 6px;letter-spacing:.04em}
 .ev{display:grid;grid-template-columns:96px 12px 1fr;gap:10px;padding:8px 6px;border-radius:8px;cursor:pointer}
 .ev:hover{background:var(--line2)}
-.ev .d{color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums;padding-top:1px}
+.ev .d{color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums;padding-top:1px}
 .ev .dot{width:10px;height:10px;border-radius:50%;margin-top:5px}
 .ev .t{font-weight:550}
-.ev .s{color:var(--ink2);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev .s{color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .k-encounters{background:var(--c-enc)}.k-tests{background:var(--c-test)}.k-procedures{background:var(--c-proc)}
 .k-medications{background:var(--c-med)}.k-imaging{background:var(--c-img)}.k-immunizations{background:var(--c-vax)}.k-life_events{background:var(--c-life)}.k-financial{background:var(--c-fin)}
-.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--line2);color:var(--ink2);margin-left:6px;vertical-align:1px}
-.code{display:inline-block;font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--line2);color:var(--ink2);border-radius:5px;padding:0 5px;margin:1px 4px 1px 0;white-space:nowrap}
-.hint{font-size:11.5px;color:var(--ink3)}
+.tag{display:inline-block;font-size:12.5px;padding:1px 7px;border-radius:9px;background:var(--line2);color:var(--ink2);margin-left:6px;vertical-align:1px}
+.code{display:inline-block;font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--line2);color:var(--ink2);border-radius:5px;padding:0 5px;margin:1px 4px 1px 0;white-space:nowrap}
+.hint{font-size:13px;color:var(--ink3)}
 .prog{height:6px;background:var(--line2);border-radius:3px;margin-top:6px;overflow:hidden}.prog div{height:100%;background:var(--accent);width:0;transition:width .3s}
 .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .choices button{text-align:left;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
 .choices button:hover{border-color:var(--accent)}.choices b{display:block;font-size:15px;margin-bottom:3px}
-fieldset{border:1px solid var(--line);border-radius:8px;margin:0;padding:8px 10px}fieldset label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:5px;margin:3px 12px 3px 0;font-size:13px!important;color:var(--ink)!important}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0;padding:8px 10px}fieldset label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:5px;margin:3px 12px 3px 0;font-size:14px!important;color:var(--ink)!important}
 .tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--ink2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th{text-align:left;font-weight:600;color:var(--ink2);font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
 td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:top}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--line2)}
 td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -86,11 +86,11 @@ td.nowrap{white-space:nowrap}
 .tablewrap{overflow-x:auto}
 .medbars{position:relative}
 .medrow{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:3px 0;cursor:pointer}
-.medrow .nm{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.medrow .nm{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .track{position:relative;height:14px;background:var(--line2);border-radius:4px}
 .seg{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--c-med);opacity:.85}
 .seg.unknown-start{background:linear-gradient(90deg,transparent,var(--c-med) 30%)}
-.axis{display:grid;grid-template-columns:200px 1fr;gap:10px;font-size:11px;color:var(--ink3)}
+.axis{display:grid;grid-template-columns:200px 1fr;gap:10px;font-size:12.5px;color:var(--ink3)}
 .axis .ticks{position:relative;height:16px}
 .axis .ticks span{position:absolute;transform:translateX(-50%)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
@@ -99,8 +99,8 @@ td.nowrap{white-space:nowrap}
 .spark{width:100%;height:70px;display:block}
 .hit{padding:10px 6px;border-bottom:1px solid var(--line2);cursor:pointer}.hit:hover{background:var(--line2)}
 .hit mark{background:var(--warn-soft);color:inherit;padding:0 1px;border-radius:2px}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{color:var(--ink);text-decoration:none;display:inline-block;border:1px solid var(--field);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.danger{color:var(--bad)}
 dialog{border:0;border-radius:14px;padding:0;width:min(1000px,96vw);max-height:92vh;background:var(--panel);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
@@ -109,31 +109,31 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .dlg-b{padding:16px;overflow:auto;max-height:calc(92vh - 60px)}
 .docview{display:grid;grid-template-columns:1fr 320px;gap:16px}
 .docview iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff}
-.doctext .pgno{font:600 11px system-ui,sans-serif;color:var(--ink3);margin:10px 0 4px;border-top:1px solid var(--line);padding-top:6px}
+.doctext .pgno{font:600 12.5px system-ui,sans-serif;color:var(--ink3);margin:10px 0 4px;border-top:1px solid var(--line);padding-top:6px}
 .doctext .pg.hl{background:var(--accent-soft);border-left:3px solid var(--accent);padding-left:6px;margin-left:-9px}
-.doctext{white-space:pre-wrap;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:10px;border-radius:8px;max-height:70vh;overflow:auto}
+.doctext{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:10px;border-radius:8px;max-height:70vh;overflow:auto}
 .kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px;margin-bottom:12px}
 .kv div:nth-child(odd){color:var(--ink3)}
 form.edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-form.edit label{display:flex;flex-direction:column;font-size:12px;color:var(--ink2);gap:3px}
-form.edit input,form.edit textarea,form.edit select{padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+form.edit label{display:flex;flex-direction:column;font-size:13px;color:var(--ink2);gap:3px}
+form.edit input,form.edit textarea,form.edit select{padding:7px 9px;border:1px solid var(--field);border-radius:7px;background:var(--bg)}
 form.edit .wide{grid-column:1/-1}
 .row-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .empty{padding:30px;text-align:center;color:var(--ink3)}
-.fin-note{font-size:13px;color:var(--ink3);margin:-4px 0 12px}
+.fin-note{font-size:14px;color:var(--ink3);margin:-4px 0 12px}
 .badge.soft{background:var(--line2);color:var(--ink2)}
 .qadd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.qadd input[name=question]{flex:3 1 260px}.qadd input[name=ask]{flex:1 1 150px}
-.qadd input[type=text],.qadd input:not([type]){padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.qadd input[type=text],.qadd input:not([type]){padding:7px 9px;border:1px solid var(--field);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
 .q-group h3{margin:14px 0 4px}.q-item{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px solid var(--line2)}
-.q-item .q-text{flex:1}.q-item .q-text>b{white-space:pre-wrap}.q-item .q-text b.imp{color:var(--warn)}.q-item .btn{padding:3px 9px;font-size:12.5px}
+.q-item .q-text{flex:1}.q-item .q-text>b{white-space:pre-wrap}.q-item .q-text b.imp{color:var(--warn)}.q-item .btn{padding:3px 9px;font-size:13.5px}
 .q-answer{margin-top:3px;color:var(--ink2);white-space:pre-wrap}
-.radd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 6px}.radd input,.radd select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.radd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 6px}.radd input,.radd select{padding:7px 9px;border:1px solid var(--field);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
 .radd input.n{width:6.5em}.radd input.d{width:8.5em}.radd input.t{width:5.5em}.radd input.u{width:5.5em}.radd input[name=notes]{flex:1 1 160px}
-.rlatest{font-size:22px;font-weight:700}.rstats{color:var(--ink2);font-size:13px;margin:2px 0 8px}
+.rlatest{font-size:22px;font-weight:700}.rstats{color:var(--ink2);font-size:14px;margin:2px 0 8px}
 .tray{position:fixed;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;z-index:50}
 .tray .item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.15);font-size:14px}
 .tray .item .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tray .item .st{color:var(--ink2);font-size:13px;margin-top:3px}
+.tray .item .st{color:var(--ink2);font-size:14px;margin-top:3px}
 .tray .item.ask{border-color:var(--warn,#c80)}
 .tray .item.err{border-color:var(--bad)}
 .tray .item .acts{display:flex;gap:8px;margin-top:6px}
@@ -145,23 +145,23 @@ form.edit .wide{grid-column:1/-1}
 .login{max-width:360px;margin:60px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
 .login h2{margin:0 0 4px}
 .login form{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.login label{display:flex;flex-direction:column;font-size:12px;color:var(--ink2);gap:3px}
-.login input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
-.login .err{color:var(--bad);font-size:13px;min-height:1em}
-footer.disc{max-width:1200px;margin:24px auto 40px;padding:0 16px;font-size:12px;color:var(--ink3)}
+.login label{display:flex;flex-direction:column;font-size:13px;color:var(--ink2);gap:3px}
+.login input{padding:9px 10px;border:1px solid var(--field);border-radius:8px;background:var(--bg);font-size:15px}
+.login .err{color:var(--bad);font-size:14px;min-height:1em}
+footer.disc{max-width:1200px;margin:24px auto 40px;padding:0 16px;font-size:13px;color:var(--ink3)}
 .acct-list{display:flex;flex-direction:column;gap:6px;margin:8px 0 16px}
 .acct-list div{display:flex;align-items:center;gap:8px;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-.review-nav{font-size:13px;color:var(--ink2);margin-bottom:8px}
+.review-nav{font-size:14px;color:var(--ink2);margin-bottom:8px}
 .mini{display:flex;align-items:center;gap:6px}
 .mini svg{display:block}
 .labchart{position:relative}
 .labchart svg{width:100%;height:auto;display:block}
-.labchart .ax{font-size:11px;fill:var(--ink3)}
+.labchart .ax{font-size:12.5px;fill:var(--ink3)}
 .labchart .pt{cursor:default}
-.labchart .tip{position:absolute;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);pointer-events:none}
+.labchart .tip{position:absolute;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.15);pointer-events:none}
 details.panel summary{cursor:pointer;padding:2px 0}
 details.panel[open] summary{margin-bottom:10px}
-#person{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:600}
+#person{padding:7px 10px;border:1px solid var(--field);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:600}
 @media (max-width:760px){
   .docview{grid-template-columns:1fr}
   .medrow,.axis{grid-template-columns:110px 1fr}
@@ -189,9 +189,9 @@ details.panel[open] summary{margin-bottom:10px}
   .tablewrap table.stacked tr{display:block;padding:9px 2px;border-bottom:1px solid var(--line2)}
   .tablewrap table.stacked td{display:block;border:0;padding:1px 0}
   .tablewrap table.stacked td:empty{display:none}
-  .tablewrap table.stacked td[data-label]:not([data-label=""])::before{content:attr(data-label) ": ";color:var(--ink3);font-size:12px}
+  .tablewrap table.stacked td[data-label]:not([data-label=""])::before{content:attr(data-label) ": ";color:var(--ink3);font-size:13px}
   .tablewrap table.stacked td:first-child::before{content:none}
-  .tablewrap table.stacked td:first-child{color:var(--ink2);font-size:13px}
+  .tablewrap table.stacked td:first-child{color:var(--ink2);font-size:14px}
   .radd select[name=type],.radd input[name=other],.radd input[name=notes]{flex:1 1 100%}
   .radd input.d{order:1;flex:1 1 40%;width:auto;min-width:0}.radd input.t{order:2;flex:1 1 25%;width:auto;min-width:0}.radd input.u{order:3;flex:1 1 18%;width:auto;min-width:0}
   .radd input.n{order:4;flex:1 1 26%;width:auto;min-width:0}
@@ -200,8 +200,8 @@ details.panel[open] summary{margin-bottom:10px}
   .labchart .ax{font-size:20px}   /* the charts shrink to the screen; keep their labels readable */
 }
 .setup{max-width:720px;margin:10px auto}.setup .steps{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
-.setup .steps span{font-size:12px;padding:3px 9px;border-radius:12px;background:var(--line2);color:var(--ink3)}
-.setup .steps span.on{background:var(--accent);color:#fff}.setup .steps span.done{background:var(--accent-soft);color:var(--ink2)}
+.setup .steps span{font-size:13px;padding:3px 9px;border-radius:12px;background:var(--line2);color:var(--ink3)}
+.setup .steps span.on{background:var(--accent);color:var(--on-accent)}.setup .steps span.done{background:var(--accent-soft);color:var(--ink2)}
 .setup h2{font-size:19px}.setup .lead{color:var(--ink2);margin:-4px 0 14px}
 .setup .ok{color:var(--ok);font-weight:600}.setup .navs{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
 .setup .people-added{margin:6px 0 0;padding-left:18px}
@@ -209,31 +209,48 @@ details.panel[open] summary{margin-bottom:10px}
 .ph-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
 .ph-pages figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
 .ph-pages img{display:block;width:100%;height:150px;object-fit:cover;object-position:top}
-.ph-pages figcaption{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;font-size:12px}
+.ph-pages figcaption{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;font-size:13px}
 .ph-pages figcaption .btn{padding:1px 7px}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 12px}
+.secgrid label{margin:4px 0!important}
+h4{font-size:15px;margin:16px 0 6px}
+dialog section+section{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
+.kv dt{color:var(--ink2)}.kv dd{margin:0;overflow-wrap:anywhere}
+.ask-box.okbox{border-left-color:var(--ok)}.ask-box.errbox{border-left-color:var(--bad)}
+/* accessibility: a clear focus ring for keyboard users, readable placeholders, a skip link */
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#q:focus-visible,form.edit :focus-visible,.login input:focus-visible{outline-offset:0}
+::placeholder{color:var(--ink3);opacity:1}
+.btn:disabled,input:disabled,select:disabled{opacity:.6;cursor:not-allowed}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--panel);color:var(--accent);padding:8px 12px;border-radius:8px;border:2px solid var(--accent)}
+.skip:focus{top:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the records</a>
 <header>
   <div class="bar">
     <div class="brand">__TITLE__<small id="span"></small></div>
-    <select id="person" hidden title="Whose records"></select>
-    <input id="q" type="search" placeholder="Search everything: a test, a doctor, a medication, a word in any report…" autocomplete="off">
+    <select id="person" hidden title="Whose records" aria-label="Whose records"></select>
+    <input id="q" type="search" aria-label="Search all records" placeholder="Search everything: a test, a doctor, a medication, a word in any report…" autocomplete="off">
     <button class="btn primary" id="upl" title="Add PDFs, photos, a folder or a zip of records">＋<span class="lbl"> Add records</span><span class="lbl-sm"> Add</span></button>
     <input type="file" id="uplf" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.zip,.xml,application/pdf,image/*,application/zip" hidden>
     <input type="file" id="upld" webkitdirectory multiple hidden>
     <button class="btn" id="rep" title="A summary of the records to print or save as a PDF">🖨<span class="lbl"> Summary</span></button>
-    <button class="btn" id="theme" title="Light / dark">◐</button>
+    <button class="btn" id="theme" title="Light / dark" aria-label="Switch between light and dark">◐</button>
+    <button class="btn" id="settings" hidden title="Sections, backups and where records are kept">⚙<span class="lbl"> Settings</span></button>
     <button class="btn" id="acct" hidden title="Accounts and sign out"></button>
   </div>
-  <nav id="tabs"></nav>
+  <nav id="tabs" aria-label="Sections"></nav>
 </header>
-<main id="main"><div class="empty">Loading…</div></main>
+<main id="main" tabindex="-1"><div class="empty">Loading…</div></main>
 <footer class="disc">Personal records, not medical advice. Sorting, scanned text and lab values are read automatically and can be wrong; the original document is the record. Provided as is, with no warranty or liability. A ZS Tech (Zachary Spalding Technology Services) project. healthdash version __VERSION__.</footer>
 
 <div class="tray" id="tray" aria-live="polite"></div>
 <div class="drop" id="drop"><div>Drop PDFs, photos, whole folders or a zip of records to add them<br><span style="font-size:15px;font-weight:400">They'll be read and filed; you'll be asked about anything unclear.</span></div></div>
-<dialog id="dlg"><div class="dlg-h"><div id="dlg-title"></div><button class="btn" id="dlg-close">Close</button></div><div class="dlg-b" id="dlg-body"></div></dialog>
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="dlg-h"><div id="dlg-title"></div><button class="btn" id="dlg-close">Close</button></div><div class="dlg-b" id="dlg-body"></div></dialog>
 
 <script>
 'use strict';
@@ -309,20 +326,25 @@ $('#theme').onclick = () => {
 };
 
 // ---------- tabs & routing ----------
+// sections hidden in Settings (the timeline and Needs review are always shown)
+let HIDDEN = new Set();
+const ALWAYS_SHOWN = new Set(['timeline','review']);
+const shownTabs = () => TABS.filter(([id]) => !HIDDEN.has(id) || ALWAYS_SHOWN.has(id));
 function renderTabs(review=0, questions=0){
-  $('#tabs').innerHTML = TABS.map(([id,label]) => id==='sep' ? '<span class="sep"></span>' :
-    `<button data-tab="${id}" class="${S.tab===id?'on':''} ">${label}${id==='review'&&review?`<span class="badge">${review}</span>`:''}${id==='questions'&&questions?`<span class="badge soft" title="open questions">${questions}</span>`:''}</button>`).join('');
+  $('#tabs').innerHTML = shownTabs().map(([id,label]) => id==='sep' ? '<span class="sep"></span>' :
+    `<button data-tab="${id}" class="${S.tab===id?'on':''} " ${S.tab===id?'aria-current="page"':''}>${label}${id==='review'&&review?`<span class="badge">${review}</span>`:''}${id==='questions'&&questions?`<span class="badge soft" title="open questions">${questions}</span>`:''}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.tab));
   const on = $('#tabs button.on'); if(on && $('#tabs').scrollWidth > $('#tabs').clientWidth) on.scrollIntoView({block:'nearest', inline:'nearest'});   // phones: keep the open tab in sight
 }
 function go(tab){ S.tab = tab; location.hash = tab; $('#q').value = ''; render(); }
-window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if(t && t!==S.tab && TABS.some(x=>x[0]===t)){ S.tab=t; render(); } });
+window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if(t && t!==S.tab && shownTabs().some(x=>x[0]===t)){ S.tab=t; render(); } });
 
 let qTimer;
 $('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => { $('#q').value.trim() ? renderSearch($('#q').value) : render(); }, 220); });
 
 async function render(){
   const sum = await load('summary','/api/summary');
+  if(!shownTabs().some(t => t[0] === S.tab)) S.tab = 'timeline';
   renderTabs(sum.needs_review + (sum.checks || 0), sum.open_questions || 0);
   $('#span').textContent = sum.first_date ? `Records ${sum.first_date.slice(0,4)} to ${sum.last_date.slice(0,4)}` : '';
   const m = $('#main');
@@ -347,6 +369,18 @@ function bind(root){
   root.querySelectorAll('[data-doc]').forEach(el => el.onclick = ev => { ev.stopPropagation(); openDoc(el.dataset.doc, el.dataset.date, el.dataset.end); });
   root.querySelectorAll('[data-add]').forEach(el => el.onclick = () => editRecord(el.dataset.add, null));
   root.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => sortTable(th));
+  keyboardClicks(root);
+}
+// rows, timeline entries and column headings that open or sort on a click also work from the keyboard
+// (Tab to them, Enter or Space), and screen readers hear that they can be pressed
+function keyboardClicks(root){
+  root.querySelectorAll('[data-open]:not(button):not(a),[data-doc]:not(button):not(a),[data-lab]:not(button):not(a),th[data-sort]').forEach(el => {
+    if(el.tabIndex < 0 || !el.hasAttribute('tabindex')) el.tabIndex = 0;
+    if(el.tagName !== 'TR' && el.tagName !== 'TH' && !el.getAttribute('role')) el.setAttribute('role', 'button');
+    if(el.tagName === 'TH') el.title = el.title || 'Sort by this column';
+    if(el._keys) return; el._keys = true;
+    el.addEventListener('keydown', ev => { if(ev.target === el && (ev.key === 'Enter' || ev.key === ' ')){ ev.preventDefault(); el.click(); } });
+  });
 }
 function sortTable(th){
   const tbl = th.closest('table'), idx = [...th.parentNode.children].indexOf(th);
@@ -378,8 +412,8 @@ VIEWS.timeline = async (sum) => {
   html += `<div class="panel"><div class="filters">` +
     [['encounters','Visits'],['tests','Tests'],['imaging','Imaging'],['procedures','Procedures'],['medications','Med changes'],['immunizations','Vaccines'],['life_events','Life events']]
       .map(([k,l]) => `<button class="chip ${f.kinds.has(k)?'on':''}" data-kind="${k}"><span class="dot k-${k}" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px"></span>${l}</button>`).join('') +
-    `<select class="f" id="f-year"><option value="">All years</option>${years.map(y=>`<option ${f.year===y?'selected':''}>${y}</option>`).join('')}</select>
-     <select class="f" id="f-fac"><option value="">All places</option>${facs.map(x=>`<option ${f.fac===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+    `<select class="f" id="f-year" aria-label="Year"><option value="">All years</option>${years.map(y=>`<option ${f.year===y?'selected':''}>${y}</option>`).join('')}</select>
+     <select class="f" id="f-fac" aria-label="Place"><option value="">All places</option>${facs.map(x=>`<option ${f.fac===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
      <span class="muted small">${shown.length} events</span>
      <button class="btn" data-add="life_events" style="margin-left:auto" title="An accident, a family matter or anything else that may bear on health">＋ Life event</button></div>`;
   if(!shown.length) html += '<div class="empty">Nothing matches these filters.</div>';
@@ -541,14 +575,14 @@ VIEWS.questions = async () => {
   let html = `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Questions for the next visit (${open.length})</h2>
     <span><button class="btn" data-qprint="">🖨 Print the list</button> <button class="btn" data-qpdf="">PDF</button></span></div>
     <p class="fin-note">Write questions down as they come up, take the list to the visit, and note the answers afterwards. Questions for one doctor can be printed on their own.</p>
-    <form class="qadd" id="qadd"><input name="question" placeholder="A question to ask…" autocomplete="off" maxlength="1000">
-      <input name="ask" list="askers" placeholder="Who to ask (optional)" autocomplete="off" maxlength="100"><datalist id="askers">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <form class="qadd" id="qadd"><input name="question" aria-label="A question to ask" placeholder="A question to ask…" autocomplete="off" maxlength="1000">
+      <input name="ask" list="askers" aria-label="Who to ask (optional)" placeholder="Who to ask (optional)" autocomplete="off" maxlength="100"><datalist id="askers">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
       <label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" name="important"> Important</label>
       <button class="btn primary">Add</button><span class="muted small" id="qmsg"></span></form>`;
   if(!open.length) html += '<div class="empty">No open questions. Add one above when it comes to mind.</div>';
   for(const g of questionGroups(open))
     html += `<div class="q-group"><h3>${g.who ? 'For ' + esc(g.who) : 'Any doctor'} <span class="muted small">(${g.items.length})</span>
-      ${g.who?`<button class="btn" style="padding:2px 8px;font-size:12px;margin-left:6px" data-qprint="${esc(g.who)}" title="Only these, plus the ones for any doctor">🖨 Print for ${esc(g.who)}</button>`:''}</h3>${g.items.map(item).join('')}</div>`;
+      ${g.who?`<button class="btn" style="padding:2px 8px;font-size:13.5px;margin-left:6px" data-qprint="${esc(g.who)}" title="Only these, plus the ones for any doctor">🖨 Print for ${esc(g.who)}</button>`:''}</h3>${g.items.map(item).join('')}</div>`;
   html += '</div>';
   html += `<div class="panel"><h2>Answered (${done.length})</h2>` + (done.length ? done.map(q => `<div class="q-item"><div class="q-text"><b>${esc(q.question)}</b>
       <div class="q-answer">${q.answer ? esc(q.answer) : '<span class="muted">No answer written down.</span>'}</div>
@@ -679,7 +713,7 @@ VIEWS.labs = async () => {
     <td class="num hide-sm">${t.rows.length}</td></tr>`;
   const head = '<thead><tr><th>Test</th><th>Latest</th><th class="hide-sm">Normal range</th><th class="hide-sm">Since last time</th><th class="hide-sm">History</th><th class="hide-sm">Results</th></tr></thead>';
   let html = `<div class="panel"><h2>Lab trends</h2><p class="muted small" style="margin-top:-6px">Latest result for every test, its normal range and how it changed. Click a test to see every value on a chart. High/low flags are the lab's own.</p>
-    <div class="filters"><input class="f" id="lab-q" type="search" placeholder="Find a test…" value="${esc(S.labQ||'')}"><label class="small"><input type="checkbox" id="lab-out" ${onlyOut?'checked':''}> Only out of range</label><span class="muted small">${shown.length} of ${tests.length} tests</span></div></div>`;
+    <div class="filters"><input class="f" id="lab-q" type="search" aria-label="Find a test" placeholder="Find a test…" value="${esc(S.labQ||'')}"><label class="small"><input type="checkbox" id="lab-out" ${onlyOut?'checked':''}> Only out of range</label><span class="muted small">${shown.length} of ${tests.length} tests</span></div></div>`;
   if(outNow.length && !q && !onlyOut){
     html += `<div class="panel"><h2>Out of range at the last test (${outNow.length})</h2><div class="tablewrap"><table>${head}<tbody>${outNow.map(row).join('')}</tbody></table></div></div>`;
   }
@@ -825,15 +859,15 @@ VIEWS.readings = async () => {
   const type = S.readType || 'blood_pressure', t = READING_TYPES[type];
   const kinds = [...Object.keys(READING_TYPES), ...[...new Set(all.map(r => r.type))].filter(k => !READING_TYPES[k]).sort()].filter(k => all.some(r => r.type === k));
   let html = `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Home readings</h2>
-    <span><button class="btn" id="rpaste">Paste readings…</button> <select id="rdays" class="btn">${READ_SPANS.map(([d,l]) => `<option value="${d}" ${d===(S.readPrint??30)?'selected':''}>${d?'Last '+l:'All readings'}</option>`).join('')}</select>
+    <span><button class="btn" id="rpaste">Paste readings…</button> <select id="rdays" class="btn" aria-label="Which readings to print">${READ_SPANS.map(([d,l]) => `<option value="${d}" ${d===(S.readPrint??30)?'selected':''}>${d?'Last '+l:'All readings'}</option>`).join('')}</select>
     <button class="btn" id="rprint">🖨 Print</button> <button class="btn" id="rpdf">PDF</button></span></div>
     <p class="fin-note">Blood pressure, pulse, weight, blood sugar and more, measured at home. The printout gives a doctor the averages and every reading. Shaded bands and red points are common general ranges, not a personal target.</p>
-    <form class="radd" id="radd"><select name="type">${Object.entries(READING_TYPES).map(([k,x]) => `<option value="${k}" ${k===type?'selected':''}>${esc(x.label)}</option>`).join('')}<option value="__other" ${t?'':'selected'}>Something else…</option></select>
-      <input name="other" placeholder="What was measured" ${t?'hidden':''} value="${t?'':esc(type)}" maxlength="60">
-      <input name="date" class="d" value="${today()}" placeholder="YYYY-MM-DD"><input name="time" class="t" value="${nowHM()}" placeholder="HH:MM">
-      <input name="reading" class="n" inputmode="decimal" placeholder="${t&&t.two?'top':'reading'}" title="for blood pressure, the top number (systolic)" autocomplete="off">
-      <span id="rtwo" ${t&&t.two?'':'hidden'}><span class="slash">/</span> <input name="reading2" class="n" inputmode="decimal" placeholder="bottom" title="the bottom number (diastolic)" autocomplete="off"> <input name="pulse" class="n" inputmode="decimal" placeholder="pulse" autocomplete="off" title="optional; saved as its own pulse reading"></span>
-      <input name="unit" class="u" value="${esc(t?t.unit:'')}" placeholder="unit"><input name="notes" placeholder="Notes (optional)" maxlength="300">
+    <form class="radd" id="radd"><select name="type" aria-label="What was measured">${Object.entries(READING_TYPES).map(([k,x]) => `<option value="${k}" ${k===type?'selected':''}>${esc(x.label)}</option>`).join('')}<option value="__other" ${t?'':'selected'}>Something else…</option></select>
+      <input name="other" aria-label="What was measured" placeholder="What was measured" ${t?'hidden':''} value="${t?'':esc(type)}" maxlength="60">
+      <input name="date" class="d" aria-label="Date" value="${today()}" placeholder="YYYY-MM-DD"><input name="time" class="t" aria-label="Time" value="${nowHM()}" placeholder="HH:MM">
+      <input name="reading" class="n" aria-label="Reading" inputmode="decimal" placeholder="${t&&t.two?'top':'reading'}" title="for blood pressure, the top number (systolic)" autocomplete="off">
+      <span id="rtwo" ${t&&t.two?'':'hidden'}><span class="slash">/</span> <input name="reading2" class="n" aria-label="Second number (diastolic)" inputmode="decimal" placeholder="bottom" title="the bottom number (diastolic)" autocomplete="off"> <input name="pulse" class="n" inputmode="decimal" placeholder="pulse" autocomplete="off" title="optional; saved as its own pulse reading"></span>
+      <input name="unit" class="u" aria-label="Unit" value="${esc(t?t.unit:'')}" placeholder="unit"><input name="notes" aria-label="Notes (optional)" placeholder="Notes (optional)" maxlength="300">
       <button class="btn primary">Add</button></form><div class="muted small" id="rmsg"></div></div>`;
   if(!kinds.length) html += '<div class="panel"><div class="empty">No readings yet. Add one above, or paste a list from a notebook or a meter\'s export.</div></div>';
   for(const k of kinds){
@@ -913,7 +947,7 @@ function pasteReadings(text='', type=S.readType && READING_TYPES[S.readType] ? S
 VIEWS.documents = async () => {
   const docs = await load('documents','/api/documents');
   const cats = [...new Set(docs.map(d => d.category||'other'))].sort();
-  let html = `<div class="panel"><h2>All documents (${docs.length})</h2><div class="filters"><select class="f" id="f-cat"><option value="">All kinds</option>${cats.map(c=>`<option ${S.docCat===c?'selected':''}>${esc(c)}</option>`).join('')}</select><span class="muted small">Click a row to read it. Scanned pages were turned into text so they're searchable too.</span></div>
+  let html = `<div class="panel"><h2>All documents (${docs.length})</h2><div class="filters"><select class="f" id="f-cat" aria-label="Kind of document"><option value="">All kinds</option>${cats.map(c=>`<option ${S.docCat===c?'selected':''}>${esc(c)}</option>`).join('')}</select><span class="muted small">Click a row to read it. Scanned pages were turned into text so they're searchable too.</span></div>
     <div class="tablewrap"><table><thead><tr><th data-sort>Date</th><th data-sort>Document</th><th data-sort>Kind</th><th data-sort class="hide-sm">From</th><th data-sort class="hide-sm">Pages</th><th></th></tr></thead><tbody>`;
   for(const d of docs.filter(d => !S.docCat || (d.category||'other')===S.docCat)){
     html += `<tr class="click" data-doc="${d.id}"><td class="nowrap" data-v="${esc(d.doc_date||'')}">${fdate(d.doc_date)}</td><td><b>${esc(d.title)}</b><div class="small muted">${esc(d.organized_path||d.path)}</div></td><td>${esc(d.category||'')}</td><td class="hide-sm">${esc(d.facility||'')}</td><td class="hide-sm num">${d.pages??''}</td><td class="nowrap">${d.ocr_pages.length?'<span class="tag" title="text read from a scan">scan</span>':''}${d.status==='processing'?'<span class="tag">reading…</span>':''}${d.needs_review&&d.status!=='processing'?'<span class="tag warn">review</span>':''}</td></tr>`;
@@ -962,8 +996,8 @@ VIEWS.review = async () => {
       chk.map(x => `<div class="hit review-item"><div><span class="tag">${esc(x.tag)}</span> <b>${esc(x.title)}</b></div>
         <div style="margin-top:4px"><b>${esc(x.ask)}</b></div><div class="small muted" style="margin-top:2px">${esc(x.note)}</div>
         ${(x.sides||[]).map(s => `<div class="small" style="margin:8px 0 0 10px;padding-left:8px;border-left:3px solid var(--line)">
-          <b>${esc(s.name)}</b>${s.open?` <button class="btn" style="padding:1px 8px;font-size:12px" data-open="${esc(s.open)}">Open entry</button>`:''}
-          ${s.rows.map(r => `<div style="margin-top:3px">${esc(r.text)}${r.docs.length?` <button class="btn" style="padding:1px 8px;font-size:12px" data-doc="${esc(r.docs[0])}" data-date="${esc(r.date||'')}">See the source</button>`:' <span class="muted">(no source document)</span>'}</div>`).join('')}
+          <b>${esc(s.name)}</b>${s.open?` <button class="btn" style="padding:2px 8px;font-size:13.5px" data-open="${esc(s.open)}">Open entry</button>`:''}
+          ${s.rows.map(r => `<div style="margin-top:3px">${esc(r.text)}${r.docs.length?` <button class="btn" style="padding:2px 8px;font-size:13.5px" data-doc="${esc(r.docs[0])}" data-date="${esc(r.date||'')}">See the source</button>`:' <span class="muted">(no source document)</span>'}</div>`).join('')}
           ${s.more?`<div class="muted" style="margin-top:3px">and ${s.more} earlier result${s.more===1?'':'s'}</div>`:''}</div>`).join('')}
         <div class="row-actions" style="justify-content:flex-start;margin-top:8px;flex-wrap:wrap">${x.answers.map((a, i) =>
           `<button class="btn ${i===0?'primary':''}" data-chk="${esc(x.key)}" data-act="${esc(a.id)}">${esc(a.label)}</button>`).join('')}</div></div>`).join('');
@@ -1547,7 +1581,7 @@ async function watchUpload(id, t){
 let ME = null;
 let AUTH = {auth:false};   // from /api/auth: is sign-in on, can it be, how many accounts
 function showLogin(setup, msg){
-  $('#tabs').innerHTML = ''; $('#acct').hidden = true; $('#upl').hidden = true; $('#rep').hidden = true; $('#q').hidden = true;
+  $('#tabs').innerHTML = ''; $('#acct').hidden = true; $('#settings').hidden = true; $('#upl').hidden = true; $('#rep').hidden = true; $('#q').hidden = true;
   if(dlg.open) dlg.close();
   $('#main').innerHTML = `<div class="login"><h2>${setup?'Create the first account':'Sign in'}</h2>
     <div class="muted small">${setup?'Nobody has an account yet. The account you make here can add others; everyone has the same access.':'These are private health records.'}</div>
@@ -1591,14 +1625,8 @@ async function openAccounts(){
     <h3>People</h3><div class="muted small">Each person's records are kept apart. Switch between them with the menu at the top.</div>
     <div class="acct-list" id="peoplelist"></div>
     <div class="row-actions" style="justify-content:flex-start"><button class="btn" id="addperson">＋ Add family member</button></div>
-    <div id="storagebox"></div>
-    <h3>Backup</h3><div class="muted small">One file with everything on this dashboard: everyone's records and documents, the accounts and the settings.
-    Keep a copy away from this computer (a USB drive, another computer). It is not encrypted, so keep it somewhere private.
-    The same file moves the dashboard to a new computer: see “Backups and moving” in the README.</div>
-    <p class="small" id="backupinfo"></p>
-    <div class="row-actions" style="justify-content:flex-start"><a class="btn" id="dlbackup" href="/api/backup/all" download>⬇ Download a backup</a></div>
-    <p class="muted small" style="margin-top:16px"><a href="#" id="rerun">Run the first-time setup again</a> (whose records, sign-in, reading scans, where files are kept)</p>`);
-  $('#rerun').onclick = ev => { ev.preventDefault(); firstRun(0); };
+    <p class="muted small" style="margin-top:16px">Backups, the sections shown and where records are kept are in <a href="#" id="tosettings">⚙ Settings</a>.</p>`);
+  $('#tosettings').onclick = ev => { ev.preventDefault(); openSettings(); };
   $('#peoplelist').innerHTML = PEOPLE.map(p => `<div><span><b>${esc(p.name)}</b>${p.id===PERSON?' <span class="tag">showing</span>':''}</span>
     <span><button class="btn" data-show="${esc(p.id)}">Show</button> <button class="btn" data-rename="${esc(p.id)}">Rename</button></span></div>`).join('');
   $('#peoplelist').querySelectorAll('[data-show]').forEach(b => b.onclick = () => { switchPerson(b.dataset.show); dlg.close(); });
@@ -1608,8 +1636,6 @@ async function openAccounts(){
     catch(e){ $('#amsg').textContent = e.message; }
   });
   $('#addperson').onclick = () => addPerson();
-  storagePanel();
-  backupPanel();
   if(!on){
     $('#turnon').onclick = async () => {
       const b = Object.fromEntries(new FormData($('#onf')).entries());
@@ -1678,14 +1704,88 @@ $('#person').onchange = e => {
   switchPerson(e.target.value);
 };
 // where the original records are kept (a folder on the server), with a readable sorted copy there
-async function backupPanel(){
-  const box = $('#backupinfo'); if(!box) return;
-  let b; try{ b = await api('/api/backup/info'); }catch(e){ box.textContent = ''; return; }
-  const mb = b.bytes / 1048576, size = mb >= 1024 ? (mb/1024).toFixed(1) + ' GB' : Math.max(1, Math.round(mb)) + ' MB';
-  const days = b.last ? Math.floor((Date.now() - new Date(b.last)) / 864e5) : null;
-  box.innerHTML = (b.last ? `Last downloaded ${esc(b.last.replace('T', ' at '))}` + (days > 30 ? ` <span class="tag">${days} days ago: time for a new one</span>` : '')
-                          : '<span class="tag">No backup downloaded from here yet</span>') + ` · about ${size}`;
-  $('#dlbackup').onclick = () => { setTimeout(() => { box.textContent = `Downloading (about ${size}); keep this page open until your browser says it is done.`; }, 50); };
+// ---------- settings: sections, backups, where things are kept ----------
+let SETTINGS = null;
+async function loadSettings(){
+  try{ SETTINGS = await api('/api/settings'); HIDDEN = new Set(SETTINGS.hidden_tabs || []); }catch(e){ SETTINGS = null; }
+}
+const sizeText = n => { const mb = (n||0) / 1048576; return mb >= 1024 ? (mb/1024).toFixed(1) + ' GB' : Math.max(1, Math.round(mb)) + ' MB'; };
+const when = t => t ? esc(t.replace('T', ' at ')) : '';
+const daysAgo = t => t ? Math.floor((Date.now() - new Date(t)) / 864e5) : null;
+async function openSettings(){
+  await loadSettings();
+  if(!SETTINGS){ show('<h2>Settings</h2>', '<p>Settings could not be loaded. Reload the page and try again.</p>'); return; }
+  show('<h2>Settings</h2>', `
+    <section aria-labelledby="set-sec"><h3 id="set-sec">Sections</h3>
+    <p class="muted small" id="set-sec-d">Choose the sections shown along the top. Hidden ones keep their records, and those records still turn up in search. This applies to everyone using this dashboard.</p>
+    <fieldset class="secgrid" aria-describedby="set-sec-d"><legend class="sr-only">Sections shown</legend>
+    ${TABS.map(([id,lab]) => `<label><input type="checkbox" data-sec="${id}" ${!HIDDEN.has(id)||ALWAYS_SHOWN.has(id)?'checked':''} ${ALWAYS_SHOWN.has(id)?'disabled':''}> ${esc(lab)}${ALWAYS_SHOWN.has(id)?' <span class="muted small">(always shown)</span>':''}</label>`).join('')}
+    </fieldset><p class="small" id="secmsg" role="status"></p></section>
+    <section aria-labelledby="set-bk"><h3 id="set-bk">Backups</h3><div id="backupbox"></div></section>
+    <section aria-labelledby="set-where"><h3 id="set-where">Where things are kept</h3>
+    <dl class="kv"><dt>Data folder</dt><dd><code>${esc(SETTINGS.data.folder)}</code></dd><dt>Database</dt><dd><code>${esc(SETTINGS.data.database)}</code></dd></dl>
+    <div id="storagebox"></div></section>
+    <section aria-labelledby="set-about"><h3 id="set-about">About</h3>
+    <p class="small">healthdash version ${esc(SETTINGS.version)}. What's new and how to update: <code>CHANGELOG.md</code> and <code>docs/UPDATING.md</code> in the program folder, or the project's Releases page on GitHub.</p>
+    <p class="small"><a href="#" id="rerun">Run the first-time setup again</a> (whose records, sign-in, reading scans, where files are kept)</p></section>`);
+  $('#rerun').onclick = ev => { ev.preventDefault(); firstRun(0); };
+  $('#dlg-body').querySelectorAll('[data-sec]').forEach(cb => cb.onchange = async () => {
+    const hidden = [...$('#dlg-body').querySelectorAll('[data-sec]')].filter(x => !x.checked && !x.disabled).map(x => x.dataset.sec);
+    try{ SETTINGS = await api('/api/settings', {method:'PUT', body:JSON.stringify({hidden_tabs:hidden})});
+         HIDDEN = new Set(SETTINGS.hidden_tabs); $('#secmsg').textContent = 'Saved.'; invalidate(); render(); }
+    catch(e){ $('#secmsg').textContent = e.message; cb.checked = !cb.checked; }
+  });
+  backupBox();
+  storagePanel();
+}
+$('#settings').onclick = () => openSettings();
+function backupBox(){
+  const box = $('#backupbox'); if(!box || !SETTINGS) return;
+  const b = SETTINGS.backup, st = b.status || {}, running = st.state === 'running' || st.state === 'checking';
+  const times = [b.last_download, b.last_auto, b.kept && b.kept[0] && b.kept[0].made].filter(Boolean).sort();
+  const last = times[times.length - 1], days = daysAgo(last);
+  const kept = b.kept || [];
+  box.innerHTML = `
+    <p class="muted small">A backup is one file with everything on this dashboard: everyone's records and documents, the accounts and the settings.
+    It also moves the dashboard to a new computer. It is not encrypted, so keep it somewhere private, and keep one copy away from this computer (a USB drive, another computer).</p>
+    <div class="ask-box ${last && days <= 30 ? 'okbox' : ''}"><b>Last backup: ${last ? when(last) + (days === 0 ? ' (today)' : days === 1 ? ' (yesterday)' : ` (${days} days ago)`) : 'never'}</b>
+      ${!last || days > 30 ? '<br>Time for a new one: download one now, or turn on automatic backups below.' : ''}
+      <ul><li>Downloaded to a computer: ${b.last_download ? when(b.last_download) : 'never'}</li>
+      <li>Saved on the server (automatic or Back up now): ${b.last_auto ? when(b.last_auto) : 'never'}${b.next ? ` · next ${when(b.next)}` : b.every === 'off' ? ' · automatic backups are off' : ''}</li></ul></div>
+    ${running ? `<p class="small" role="status">Making a backup… ${st.files||0} files so far${st.state==='checking'?', checking it':''}.</p>`
+      : st.state === 'error' ? `<p class="ask-box errbox" role="alert">The last backup failed: ${esc(st.error)}</p>`
+      : st.state === 'done' ? `<p class="small" role="status">Backup made: ${esc(st.name)} (${sizeText(st.bytes)}), checked.</p>` : ''}
+    <div class="row-actions" style="justify-content:flex-start;flex-wrap:wrap">
+      <a class="btn primary" id="dlbackup" href="/api/backup/all" download>⬇ Download a backup to this computer</a>
+      <button class="btn" id="bknow" ${running?'disabled':''}>Back up now on the server</button></div>
+    <p class="muted small" id="dlmsg" role="status"></p>
+    <h4>Automatic backups</h4>
+    <p class="muted small">The dashboard can make a backup by itself, into a folder on the computer it runs on, and keep the newest few.
+    Choose a folder on another disk (a USB drive) if you can: a backup on the same disk is lost with it.</p>
+    <form class="edit" id="bkf">
+      <label>How often<select name="every">${[['off','Off'],['daily','Every day'],['weekly','Every week'],['monthly','Every month']].map(([v,l]) => `<option value="${v}" ${b.every===v?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label>How many to keep<input name="keep" type="number" min="1" max="50" value="${esc(b.keep)}" inputmode="numeric"></label>
+      <label class="wide">Folder on the server<input name="folder" value="${esc(b.folder)}" placeholder="${esc(b.default_folder)}" autocomplete="off" aria-describedby="bkfolder-h">
+        <span class="hint" id="bkfolder-h">Leave empty to use ${esc(b.default_folder)}. A folder you type here must already exist.</span></label></form>
+    ${b.available === false ? `<p class="ask-box errbox" role="alert">The backup folder isn't there right now. Is its drive connected?</p>` : ''}
+    <div class="row-actions" style="justify-content:flex-start"><button class="btn" id="bksave">Save backup settings</button></div>
+    <p class="small" id="bkmsg" role="status"></p>
+    ${kept.length ? `<h4>Backups kept on the server (${kept.length})</h4><div class="tablewrap"><table><thead><tr><th scope="col">Made</th><th scope="col">Size</th><th scope="col"><span class="sr-only">Download</span></th></tr></thead><tbody>
+      ${kept.map(k => `<tr><td>${when(k.made)}</td><td>${sizeText(k.bytes)}</td><td><a class="btn" href="/api/settings/backups/${encodeURIComponent(k.name)}" download>⬇ Download<span class="sr-only"> the backup made ${when(k.made)}</span></a></td></tr>`).join('')}
+      </tbody></table></div>` : ''}`;
+  $('#dlbackup').onclick = () => { setTimeout(() => { $('#dlmsg').textContent = `Downloading (about ${sizeText(SETTINGS.backup.bytes)}); keep this page open until your browser says it is done.`; }, 50); };
+  $('#bknow').onclick = async () => {
+    try{ SETTINGS = await api('/api/settings/backup-now', {method:'POST', body:'{}'}); backupBox(); }
+    catch(e){ $('#bkmsg').textContent = e.message; }
+  };
+  $('#bksave').onclick = async () => {
+    const f = Object.fromEntries(new FormData($('#bkf')).entries());
+    try{ SETTINGS = await api('/api/settings', {method:'PUT', body:JSON.stringify({backup:{every:f.every, keep:+f.keep, folder:f.folder}})});
+         backupBox(); $('#bkmsg').textContent = 'Saved.'; }
+    catch(e){ $('#bkmsg').textContent = e.message; }
+  };
+  $('#bkf').onsubmit = e => { e.preventDefault(); $('#bksave').click(); };
+  if(running) setTimeout(async () => { if(dlg.open && $('#backupbox')){ await loadSettings(); backupBox(); } }, 1500);
 }
 async function storagePanel(){
   const box = $('#storagebox'); if(!box) return;
@@ -1698,7 +1798,7 @@ async function storagePanel(){
     : s.state === 'done' ? `<p class="muted small">Moved ${s.moved} file${s.moved===1?'':'s'}.</p>` : '';
   const readable = st.folder && s.readable != null ? `<p class="muted small">${s.readable} file${s.readable===1?' is':'s are'} in the readable copy, sorted into a folder per person and per kind of record
     ${s.mode === 'copy' ? ' (copies: this drive can\'t link files, so they take space twice)' : ' (linked to the originals, so they take no extra space)'}.</p>` : '';
-  box.innerHTML = `<h3>Where records are kept</h3>
+  box.innerHTML = `<h4>The original files</h4>
     <div class="muted small">The original files (PDFs, scans, health summaries) are kept in ${where}.
     ${st.folder ? 'You can choose another folder on the server' : 'Choose a folder on the server instead'}, such as a bigger disk or a shared folder: the files move there, and a readable copy is kept beside them,
     sorted like <code>Name/04 Labs/2024-03-05_Clinic_Title.pdf</code>. Files you add to that folder yourself are left alone.</div>
@@ -1766,7 +1866,7 @@ async function firstRun(step){
     page(`<h2>Welcome</h2><p class="lead">A few questions to set up this dashboard. Each one can be skipped and changed later.</p>
       <form class="edit" id="su-f"><label class="wide">Whose health records are these?<input name="name" value="${esc(firstRun.typed ?? main.name)}" maxlength="60" autocomplete="off" placeholder="Their name, for example Alex"></label></form>
       <h3>Keeping records for others in the family too?</h3><p class="muted small" style="margin-top:-4px">Each person's records are kept apart; switch between them with the menu at the top. You can also add people later.</p>
-      <form class="radd" id="su-pf"><input name="name" maxlength="60" placeholder="Another person's name" autocomplete="off" style="flex:1 1 200px"><button class="btn">Add</button></form>
+      <form class="radd" id="su-pf"><input name="name" maxlength="60" aria-label="Another person's name" placeholder="Another person's name" autocomplete="off" style="flex:1 1 200px"><button class="btn">Add</button></form>
       <ul class="people-added small">${PEOPLE.filter(p => p.id !== 'main').map(p => `<li>${esc(p.name)}</li>`).join('')}</ul>${navs()}`);
     $('#su-pf').onsubmit = async ev => {
       ev.preventDefault(); const name = ev.target.name.value.trim(); if(!name) return;
@@ -1847,7 +1947,9 @@ async function boot(){
   else if(a.can_sign_in){ $('#acct').hidden = false; $('#acct').textContent = '👤 Accounts'; $('#acct').title = 'Sign-in is off. Accounts and people'; }
   await loadPeople();
   const start = location.hash.slice(1);
-  if(TABS.some(t => t[0]===start)) S.tab = start;
+  await loadSettings();
+  $('#settings').hidden = false;
+  if(shownTabs().some(t => t[0]===start)) S.tab = start;
   checkHealth();
   let fr = null; try{ fr = await api('/api/firstrun'); }catch(e){}
   let midway = false; try{ midway = localStorage.getItem(SETUP_KEY) != null; }catch(e){}

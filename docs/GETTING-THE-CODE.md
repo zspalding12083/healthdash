@@ -75,7 +75,7 @@ checking for an update, a Linux server, what an update does to your records, and
 
 ## Before every update: make a backup
 
-Open the dashboard, **👤 Accounts → Backup → Download a backup**, and keep the file. Or in
+Open the dashboard, **⚙ Settings → Backups → Download a backup to this computer**, and keep the file. Or in
 Terminal: `python3 -m healthdash backup --out ~/Documents`. See
 [Backups and moving to a new computer](BACKUP.md).
 

@@ -29,7 +29,7 @@ anything to do beyond the steps below.
 
 ## Step 1: make a backup
 
-On the dashboard: **👤 Accounts → Backup → Download a backup**, and keep the file until you've checked
+On the dashboard: **⚙ Settings → Backups → Download a backup to this computer**, and keep the file until you've checked
 the new version. Or from Terminal, in the healthdash folder:
 
 ```bash

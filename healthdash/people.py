@@ -30,6 +30,7 @@ class People:
         self.state = state_dir
         self.make_uploads = make_uploads
         self.storage = None       # storage.Storage, when files may be kept in a chosen folder
+        self.autobackup = None    # autobackup.AutoBackup, when the dashboard runs (backups on a schedule)
         self._lock = threading.Lock()
         store.db.executescript(SCHEMA)
         store.db.commit()
@@ -103,6 +104,8 @@ class People:
         return {'id': pid, 'name': name}
 
     def close(self):
+        if self.autobackup:
+            self.autobackup.close()
         if self.storage:
             self.storage.close()
         for p in self.by_id.values():

@@ -254,12 +254,12 @@ so a saved copy keeps the rule).
 - **Install**: `deploy/install.sh` (Linux server) or `python3 -m healthdash service install` (Mac).
 - **Update** (`docs/UPDATING.md`): `git pull`, then `deploy/sync.sh push`, which runs the tests, copies the code, restarts every dashboard on the
   server and checks they're up.
-- **Back up**: one file with everything (`healthdash/backup.py`): **Accounts → Download a backup**
+- **Back up**: one file with everything (`healthdash/backup.py`): **⚙ Settings → Download a backup**
   (`GET /api/backup/all`, streamed), `python3 -m healthdash backup`, or `deploy/sync.sh archive`. Check with
   `restore --check`; put back with `python3 -m healthdash restore` or `deploy/restore.sh`. `deploy/sync.sh backup`
   still keeps the older per-database copies and the uploaded files. Moving computers: `docs/BACKUP.md`.
 - **More people**: ＋ Add family member in the people menu, or `deploy/add-person.sh` for a separate dashboard.
-- **Keep the files somewhere else**: Accounts → Where records are kept. On Linux the service may
+- **Keep the files somewhere else**: ⚙ Settings → Where things are kept. On Linux the service may
   only write to its data folder, so first allow the new one (`ReadWritePaths=` with
   `systemctl edit healthdash`, and `chown healthdash`); the dashboard says so if it can't write.
 - **Check a machine**: `python3 -m healthdash check`.
@@ -286,6 +286,37 @@ so a saved copy keeps the rule).
   saved summaries again.
 - **Another part of the printed summary**: a section in `report.SECTIONS` and `build()`, and its
   checkbox in `REPORT_SECTIONS` in `index.html`.
+
+## Settings
+
+The ⚙ Settings window (`openSettings` in `index.html`) has four parts:
+
+- **Sections:** the tabs shown. The setting is `hidden_tabs` (a JSON list in the main database) and
+  applies to the whole dashboard; `timeline` and `review` can't be hidden (`server.ALWAYS_SHOWN`).
+- **Backups:** when the last one was made, downloading one, and automatic backups
+  (`healthdash/autobackup.py`). Its settings are `backup_every`, `backup_keep`, `backup_folder` and
+  `last_auto_backup`. A thread checks every 10 minutes whether a backup is due. Backups are written as
+  `.part`, checked with `backup.read`, then renamed, and only the newest `backup_keep` files named
+  `healthdash-backup-YYYYMMDD-HHMMSS.tar` are kept. Restore forgets `backup_folder`, like `files_folder`.
+- **Where things are kept:** the data folder and database (read only), and the files folder (`storage.py`).
+- **About:** the version, and running the first-time setup again.
+
+Routes: `GET /api/settings`, `PUT /api/settings` with `{hidden_tabs?, backup: {every, keep, folder}?}`,
+`POST /api/settings/backup-now`, and `GET /api/settings/backups/<name>` (only names in the folder that match).
+
+## Accessibility
+
+The page aims at WCAG 2.2 AA:
+
+- Text colours are at least 4.5:1 against their backgrounds in both themes, and field borders at
+  least 3:1. When changing a colour, check it (any contrast checker).
+- No text is smaller than 12.5px.
+- Every field has a label (`<label>` or `aria-label`).
+- There's a visible focus ring and a skip link.
+- Rows and timeline entries that open on a click also open with Enter or Space (`keyboardClicks`).
+- The open tab is marked `aria-current`.
+- Status lines use `role="status"`.
+- Motion is off under `prefers-reduced-motion`.
 
 ## Releasing a version
 

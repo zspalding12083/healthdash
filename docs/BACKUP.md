@@ -16,10 +16,20 @@ computer" below.
 
 ## Making a backup
 
-**From the dashboard (anyone, any computer):** **👤 Accounts → Backup → Download a backup**. The
-browser saves the file to Downloads; keep the page open until it finishes. The Accounts window
-says when the last backup was downloaded and reminds you after 30 days. When sign-in is on, only
-someone signed in can download it.
+**From the dashboard (anyone, any computer):** **⚙ Settings → Backups → Download a backup to this computer**. The
+browser saves the file to Downloads; keep the page open until it finishes. The Settings window
+shows when the last backup was made, and asks for a new one once it is more than 30 days old. When
+sign-in is on, only someone signed in can download it.
+
+**Automatically, on a schedule:** **⚙ Settings → Backups → Automatic backups**. Choose how often
+(every day, week or month), how many to keep (the oldest beyond that are deleted), and a folder on
+the computer the dashboard runs on. Leave the folder empty to use the data folder's `backups/`. A
+folder on another disk, such as a USB drive, is better, because a backup on the same disk is lost
+with it. **Back up now on the server** makes one at once. Every backup is checked once written, the
+ones kept are listed with a **Download** button, and a failed one shows the reason there and is
+tried again an hour later. On a Linux server, a folder outside `/var/lib/healthdash` must be allowed
+first, the same way as a chosen files folder (see the README). Automatic backups don't replace a
+copy kept away from that computer: download one now and then, or use `deploy/sync.sh archive`.
 
 **On a Mac, from Terminal** (in the healthdash folder):
 
@@ -86,7 +96,7 @@ server needs free space for about twice the size of the backup while it runs.
 `python3 -m healthdash restore FILE --db <data folder>/health.db --files <data folder>/files`, then
 start it. Other people on the people menu go in `<data folder>/people/<id>/`.
 
-If the old computer kept files in a chosen folder (**Accounts → Where records are kept**), they come
+If the old computer kept files in a chosen folder (**⚙ Settings → Where things are kept**), they come
 back into the data folder, since that folder may not exist on the new computer. Choose it again
 in Accounts if you want them there; restore tells you what the old folder was.
 
@@ -94,7 +104,7 @@ in Accounts if you want them there; restore tells you what the old folder was.
 
 ### Mac to Mac (or the same Mac after a reinstall)
 
-1. **Old Mac:** **👤 Accounts → Download a backup** (or `python3 -m healthdash backup --out ~/Documents`).
+1. **Old Mac:** **⚙ Settings → Download a backup** (or `python3 -m healthdash backup --out ~/Documents`).
    Copy the file to the new Mac (USB drive, AirDrop).
 2. **New Mac:** get the code ([Getting the code](GETTING-THE-CODE.md)), then in Terminal, in that
    folder:

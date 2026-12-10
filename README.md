@@ -125,8 +125,8 @@ image GitHub shows when the repository link is shared.
   internet.
 - **It does not encrypt** the database or the stored files. Protect the machine it runs on (disk
   encryption, a user account others can't use).
-- **It is not a backup by itself.** It makes backups (one file with everything, from **👤 Accounts →
-  Download a backup**; see [Backups and moving](#backups-and-moving-to-a-new-computer)), but saving
+- **It is not a backup by itself.** It makes backups (one file with everything, from **⚙ Settings →
+  Download a backup**, or automatically on a schedule; see [Backups and moving](#backups-and-moving-to-a-new-computer)), but saving
   them somewhere safe, and keeping your original documents safe, is up to you.
 - **It is not built for clinics or businesses** and makes no claim of HIPAA or any other
   compliance. It is meant for a person or a family keeping their own records.
@@ -199,7 +199,7 @@ the Mac (macOS offers to install the command line tools the first time) is new e
 - `python3 -m healthdash service status` and `service uninstall` (your data is kept).
 - The service runs the code from this folder, so after `git pull` (or a new ZIP) run `service install` again to restart it.
   Step by step: **[Updating](docs/UPDATING.md)**.
-- Back up first: **👤 Accounts → Download a backup**, or `python3 -m healthdash backup --out ~/Documents`.
+- Back up first: **⚙ Settings → Download a backup**, or `python3 -m healthdash backup --out ~/Documents`.
 
 ## Install on Linux (a Raspberry Pi or other server)
 
@@ -253,7 +253,7 @@ account right away.
 
 The dashboard keeps its own copy of every original file (PDFs, scans, health summaries) in its data
 folder. To keep them somewhere else, such as a bigger disk, a USB drive or a shared folder, open
-**👤 Accounts → Where records are kept**, type a folder on the server, and press **Move records here**.
+**⚙ Settings → Where things are kept**, type a folder on the server, and press **Move records here**.
 Everyone's files move there (checked as they're copied to another disk), and a readable copy is kept
 beside them, sorted by person and kind of record:
 
@@ -304,7 +304,7 @@ accounts and the settings. It is also how you move to a new computer. Full guide
 
 | | Mac | Linux server (from the records computer) |
 |---|---|---|
-| Make a backup | **👤 Accounts → Download a backup**, or `python3 -m healthdash backup --out ~/Documents` | the same button, or `deploy/sync.sh archive` (into `backups/full/`) |
+| Make a backup | **⚙ Settings → Download a backup**, or `python3 -m healthdash backup --out ~/Documents` | the same button, or `deploy/sync.sh archive` (into `backups/full/`) |
 | Check one | `python3 -m healthdash restore --check FILE` | the same |
 | Put it back | `service uninstall`, `python3 -m healthdash restore FILE`, `service install` | `deploy/restore.sh FILE [NAME]` |
 | New computer | get the code, `restore FILE`, `service install` | `deploy/install.sh --no-ingest`, then `deploy/restore.sh FILE` |

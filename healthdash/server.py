@@ -68,6 +68,20 @@ def stored_file(files_dir, sha, ext=None):
 
 
 SETUP_DONE = 'setup_done'   # setting in the main database: the first-run setup was finished or skipped
+# Settings -> Sections: tabs that can't be hidden (the overview, and the warnings about mistakes)
+ALWAYS_SHOWN = {'timeline', 'review'}
+TAB_RE = re.compile(r'^[a-z_]{1,30}$')
+
+
+def hidden_tabs(store):
+    """The sections (tabs) hidden in Settings, as a list."""
+    try:
+        v = json.loads(store.get_setting('hidden_tabs') or '[]')
+        return [t for t in v if isinstance(t, str)] if isinstance(v, list) else []
+    except ValueError:
+        return []
+
+
 PUBLIC_API = {('GET', 'auth'), ('POST', 'login'), ('POST', 'setup'), ('POST', 'logout')}
 
 
@@ -258,6 +272,8 @@ def make_handler(store, files_dir, import_from, title='Health Records', uploads=
                 return self._first_run(method)
             if p == ['storage'] and people.storage:
                 return self._storage(method)
+            if p and p[0] == 'settings':
+                return self._settings(method, p[1:])
             if p == ['emergency']:
                 from . import emergency
                 if method == 'PUT':
@@ -473,6 +489,52 @@ def make_handler(store, files_dir, import_from, title='Health Records', uploads=
                     return self._err(400, str(e))
             return self._err(404, 'not found')
 
+        def _settings(self, method, rest):
+            """Settings (the ⚙ window): GET everything it shows; PUT {hidden_tabs?, backup: {every, keep,
+            folder}?}; POST settings/backup-now; GET settings/backups/<name> downloads a kept backup."""
+            ab = getattr(people, 'autobackup', None)
+            if method == 'GET' and not rest:
+                st = people.storage
+                return self._send(200, {
+                    'hidden_tabs': hidden_tabs(home),
+                    'version': __version__,
+                    'data': {'folder': people.state or os.path.dirname(os.path.abspath(home.path)), 'database': os.path.abspath(home.path),
+                             'files': st.info() if st else {'folder': None, 'default': files_dir, 'available': True}},
+                    'backup': {'last_download': home.get_setting('last_backup'), 'bytes': self._backup_size(),
+                               **(ab.settings() if ab else {})}})
+            if method == 'PUT' and not rest:
+                body = self._json() or {}
+                if 'hidden_tabs' in body:
+                    tabs = body['hidden_tabs']
+                    if not isinstance(tabs, list) or not all(isinstance(t, str) and TAB_RE.match(t) for t in tabs) \
+                            or len(tabs) > 40:
+                        raise ValidationError('hidden_tabs must be a list of section names')
+                    home.set_setting('hidden_tabs', json.dumps(sorted(set(tabs) - ALWAYS_SHOWN)))
+                if 'backup' in body:
+                    if not ab or not isinstance(body['backup'], dict):
+                        raise ValidationError('automatic backups are not available here')
+                    ab.update(body['backup'])
+                return self._settings('GET', [])
+            if method == 'POST' and rest == ['backup-now'] and ab:
+                ab.start_now()
+                return self._settings('GET', [])
+            if method == 'GET' and len(rest) == 2 and rest[0] == 'backups' and ab:
+                path = ab.path_of(rest[1])
+                if not path:
+                    return self._err(404, 'no such backup')
+                self.send_response(200)
+                for k, v in (('Content-Type', 'application/x-tar'), ('Content-Length', str(os.path.getsize(path))),
+                             ('Content-Disposition', f'attachment; filename="{rest[1]}"'),
+                             ('Cache-Control', 'no-store'), ('X-Content-Type-Options', 'nosniff')):
+                    self.send_header(k, v)
+                self.end_headers()
+                if self.command != 'HEAD':
+                    import shutil
+                    with open(path, 'rb') as f:
+                        shutil.copyfileobj(f, self.wfile)
+                return None
+            return self._err(404, 'not found')
+
         def _files_lock(self):
             """Held while writing a stored file, so it can't land mid-move to another folder."""
             import contextlib
@@ -621,9 +683,16 @@ def make_handler(store, files_dir, import_from, title='Health Records', uploads=
                 extra['Content-Disposition'] = f'attachment; filename="{fn}.html"'
             return self._send(200, to_html(doc, nonce, link).encode(), 'text/html; charset=utf-8', extra)
 
+        def _backup_size(self):
+            from . import backup
+            try:
+                return backup.size(self._backup_people())
+            except Exception:  # noqa: BLE001 - only an estimate for the page (a files drive may be unplugged)
+                return None
+
         def _backup_people(self):
-            return [{'id': p.id, 'name': p.name, 'db': p.store.db, 'lock': p.store.lock, 'files': p.files_dir}
-                    for p in people.by_id.values()]
+            from .autobackup import people_sources
+            return people_sources(people)
 
         def _full_backup(self):
             """GET /api/backup/all: one tar file with everyone's databases and stored files (backup.py),
@@ -685,6 +754,8 @@ def serve(db_path, port, files_dir, import_from, host='0.0.0.0', title='Health R
                     make_uploads=Uploads, main_name=main_name or _first_name(title))
     from .storage import Storage
     Storage(people)   # the files folder people may choose (the setting is read here), and the readable copy
+    from .autobackup import AutoBackup
+    AutoBackup(people)   # backups on the schedule chosen in Settings
     httpd = ThreadingHTTPServer((host, port), make_handler(store, files_dir, set(import_from), title, uploads, auth,
                                                                 people, allow_hosts))
     print(f'healthdash on http://{host}:{port}  db={db_path}  files={files_dir}', flush=True)
