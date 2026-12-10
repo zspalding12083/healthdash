@@ -2,7 +2,12 @@
 # One-time setup of the dashboard on the server (a Pi or any Linux box with systemd and python3).
 # Run from the machine that holds the records; asks for the server's sudo password once.
 # Afterwards use deploy/sync.sh push (code) and deploy/sync.sh ingest (records).
+#
+#   deploy/install.sh               set up and read the records folder
+#   deploy/install.sh --no-ingest   set up only (moving to a new server: deploy/restore.sh comes next)
 set -euo pipefail
+INGEST=1
+[ "${1:-}" = --no-ingest ] && INGEST=0
 
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 cd "$HERE"
@@ -38,7 +43,8 @@ ssh -t "$PI" 'set -e
     sudo install -m 644 /tmp/healthdash-install/healthdash.service /etc/systemd/system/healthdash.service
     rm -rf /tmp/healthdash-install
     sudo systemctl daemon-reload
-    sudo systemctl enable --now healthdash
+    sudo systemctl enable healthdash
+    sudo systemctl restart healthdash    # picks up a changed service (a new IMPORT_FROM)
     sleep 2 && systemctl is-active healthdash'
 curl -fsS --max-time 10 "$URL/api/summary" >/dev/null && echo "dashboard is up: $URL"
-"$HERE/deploy/sync.sh" ingest
+if [ "$INGEST" = 1 ]; then "$HERE/deploy/sync.sh" ingest; fi

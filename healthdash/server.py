@@ -289,6 +289,12 @@ def make_handler(store, files_dir, import_from, title='Health Records', uploads=
                 if len(p) == 2 and p[0] == 'documents':
                     d = self.ctx.store.document(p[1])
                     return self._send(200, d) if d else self._err(404, 'no such document')
+                if p == ['backup', 'all']:
+                    return self._full_backup()
+                if p == ['backup', 'info']:
+                    from . import backup
+                    return self._send(200, {'last': home.get_setting('last_backup'),
+                                            'bytes': backup.size(self._backup_people())})
                 if p == ['backup']:
                     if not self._importer():
                         return self._err(403, 'backups are only allowed from the ingest host')
@@ -613,6 +619,36 @@ def make_handler(store, files_dir, import_from, title='Health Records', uploads=
             if disp == 'attachment':
                 extra['Content-Disposition'] = f'attachment; filename="{fn}.html"'
             return self._send(200, to_html(doc, nonce, link).encode(), 'text/html; charset=utf-8', extra)
+
+        def _backup_people(self):
+            return [{'id': p.id, 'name': p.name, 'db': p.store.db, 'lock': p.store.lock, 'files': p.files_dir}
+                    for p in people.by_id.values()]
+
+        def _full_backup(self):
+            """GET /api/backup/all: one tar file with everyone's databases and stored files (backup.py),
+            written as it is made. For anyone signed in (or anyone, when sign-in is off) and the ingest
+            host's scripts. It holds the accounts' password hashes too."""
+            from . import backup
+            if people.storage and people.storage.status.get('state') == 'moving':
+                raise ValidationError('files are being moved to another folder; make the backup when that is done')
+            items = self._backup_people()
+            backup.check_sources(items)
+            fn = re.sub(r'[^A-Za-z0-9-]+', '-', f'healthdash-backup-{title}').strip('-') + \
+                f"-{datetime.now().strftime('%Y-%m-%d-%H%M')}.tar"
+            self.send_response(200)
+            for k, v in (('Content-Type', 'application/x-tar'), ('Content-Disposition', f'attachment; filename="{fn}"'),
+                         ('Cache-Control', 'no-store'), ('X-Content-Type-Options', 'nosniff'), ('Connection', 'close')):
+                self.send_header(k, v)
+            self.end_headers()
+            self.close_connection = True      # no length known up front: the end of the file ends the reply
+            if self.command == 'HEAD':
+                return None
+            try:
+                backup.write(self.wfile, items)
+            except Exception:  # noqa: BLE001 - the reply has started; a cut-off file has no list and is refused on restore
+                return None
+            home.set_setting('last_backup', datetime.now().isoformat(timespec='minutes'))
+            return None
 
         def _static(self, name):
             """Send a file from healthdash/static."""

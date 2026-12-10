@@ -199,6 +199,7 @@ All under `/api/`, JSON, for the signed-in user (anyone, when sign-in is off) un
 | `GET/POST people`, `PUT people/<id>` | the people on the dashboard |
 | `GET storage`, `POST storage` `{folder}` | where the files are kept; POST starts moving them (`''` = back to the data folder), GET shows progress |
 | `POST import`, `POST files/<sha>`, `GET backup`, `GET uploads`, `GET files/missing` | ingest host only |
+| `GET backup/all`, `GET backup/info` | the full backup file (streamed tar, see `backup.py`), and when one was last downloaded plus its rough size; signed in, or the ingest host |
 | `GET auth`, `POST setup`, `login`, `logout`; `keys`, `users` | sign-in and accounts |
 | `POST login-required` `{on, username, password}` / `{on: false}` | turn sign-in on (signs in with that account, or makes it) or off (only when signed in) |
 
@@ -253,7 +254,10 @@ so a saved copy keeps the rule).
 - **Install**: `deploy/install.sh` (Linux server) or `python3 -m healthdash service install` (Mac).
 - **Update**: `deploy/sync.sh push` runs the tests, copies the code, restarts every dashboard on the
   server and checks they're up.
-- **Back up**: `deploy/sync.sh backup` keeps a copy of each database and the uploaded files.
+- **Back up**: one file with everything (`healthdash/backup.py`): **Accounts → Download a backup**
+  (`GET /api/backup/all`, streamed), `python3 -m healthdash backup`, or `deploy/sync.sh archive`. Check with
+  `restore --check`; put back with `python3 -m healthdash restore` or `deploy/restore.sh`. `deploy/sync.sh backup`
+  still keeps the older per-database copies and the uploaded files. Moving computers: `docs/BACKUP.md`.
 - **More people**: ＋ Add family member in the people menu, or `deploy/add-person.sh` for a separate dashboard.
 - **Keep the files somewhere else**: Accounts → Where records are kept. On Linux the service may
   only write to its data folder, so first allow the new one (`ReadWritePaths=` with

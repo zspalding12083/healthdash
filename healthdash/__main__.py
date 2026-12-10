@@ -4,6 +4,8 @@
   python3 -m healthdash user list|add|passwd|remove [NAME] --db DB    (accounts, from a terminal)
   python3 -m healthdash login status|on|off --db DB                     (is sign-in required? off by default)
   python3 -m healthdash wipe    --db DB --files DIR [--yes]           (empty all records; keeps accounts)
+  python3 -m healthdash backup  [--db DB --files DIR] [--out FILE]     (one file with everything; see backup.py)
+  python3 -m healthdash restore FILE [--db DB --files DIR] [--check] [--yes]   (put a backup back)
   python3 -m healthdash check   [--ingest]                             (is everything installed?)
   python3 -m healthdash demo    [--port 9380]                          (made-up sample data)
   python3 -m healthdash serve   --db DB --port 9380 --files DIR --import-from INGEST_HOST_IP --title "Our Health"
@@ -51,6 +53,16 @@ def main(argv=None):
     w.add_argument('--db', required=True, help='the dashboard database file')
     w.add_argument('--files', required=True, help='the dashboard files folder')
     w.add_argument('--yes', action='store_true', help='do not ask to type WIPE')
+    b = sub.add_parser('backup', help='save everything (records, files, accounts, everyone on it) to one file')
+    b.add_argument('--db', help='the dashboard database file (on a Mac, default: the service\'s)')
+    b.add_argument('--files', help='the dashboard files folder (on a Mac, default: the service\'s)')
+    b.add_argument('--out', help='file or folder to write to (default: healthdash-backup-<date>.tar here)')
+    r = sub.add_parser('restore', help='put a backup back, on this or a new computer (stop the dashboard first)')
+    r.add_argument('archive', help="the backup file ('-' reads it from standard input)")
+    r.add_argument('--db', help='the dashboard database file (on a Mac, default: the service\'s)')
+    r.add_argument('--files', help='the dashboard files folder (on a Mac, default: the service\'s)')
+    r.add_argument('--check', action='store_true', help='only check the backup is complete; change nothing')
+    r.add_argument('--yes', action='store_true', help='do not ask to type RESTORE')
     c = sub.add_parser('check', help='check this machine has everything healthdash needs')
     c.add_argument('--ingest', action='store_true', help='check the records machine instead of the server')
 
@@ -85,6 +97,17 @@ def main(argv=None):
     elif a.cmd == 'wipe':
         from .wipe import wipe
         return wipe(a.db, a.files, yes=a.yes)
+    elif a.cmd in ('backup', 'restore'):
+        from . import backup
+        try:
+            if a.cmd == 'restore' and a.check:
+                return backup.restore(a.archive, '', '', check=True)
+            db, files = data_paths(a.db, a.files)
+            if a.cmd == 'backup':
+                return backup.backup_cli(db, files, a.out)
+            return backup.restore(a.archive, db, files, yes=a.yes)
+        except backup.BackupError as e:
+            raise SystemExit(str(e))
     elif a.cmd == 'check':
         from .doctor import main as check
         return check('ingest' if a.ingest else 'server')
@@ -98,6 +121,17 @@ def main(argv=None):
         from .organize import organize
         organize(a.source, a.dest, apply=a.apply)
 
+
+
+def data_paths(db, files):
+    """--db and --files, or on a Mac the background service's data folder when neither is given."""
+    if db and files:
+        return db, files
+    if not db and not files and sys.platform == 'darwin':
+        from .macos import DATA
+        return os.path.join(DATA, 'health.db'), os.path.join(DATA, 'files')
+    raise SystemExit('give both --db (the dashboard database) and --files (its files folder); on a Linux '
+                     'server: --db /var/lib/healthdash/health.db --files /var/lib/healthdash/files')
 
 
 def login_cli(action, db):

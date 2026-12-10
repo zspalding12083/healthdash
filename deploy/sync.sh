@@ -6,6 +6,8 @@
 #                            organized copy, rebuild data/records.json, send everything to the server
 #   deploy/sync.sh backup    copy the server's database, and every file added from the dashboard,
 #                            into backups/ (git-ignored); other people's dashboards into backups/NAME/
+#   deploy/sync.sh archive   one complete, checked backup file per dashboard (everyone's records, every
+#                            stored file, accounts, settings) in backups/full/; put back with deploy/restore.sh
 #
 # Other dashboards (deploy/add-person.sh) are listed in deploy/local.env as OTHERS="name:port ...";
 # push updates and restarts them too.
@@ -23,6 +25,7 @@ cd "$HERE"
 : "${PI:?}" "${URL:?}"
 CODE=/opt/healthdash/healthdash
 KEEP=30
+KEEP_FULL=${KEEP_FULL:-5}   # full backups are big: keep the newest 5
 OTHERS=${OTHERS:-}
 HOST=${URL#*://}; HOST=${HOST%%:*}; HOST=${HOST%%/*}
 
@@ -59,6 +62,24 @@ backup() {
     for entry in $OTHERS; do
         backup_one "http://$HOST:${entry##*:}" "backups/${entry%%:*}"
     done
+}
+
+archive() {
+    archive_one "$URL" backups/full
+    for entry in $OTHERS; do
+        archive_one "http://$HOST:${entry##*:}" "backups/full/${entry%%:*}"
+    done
+}
+
+archive_one() {   # URL DIR
+    local URL=$1 DIR=$2
+    mkdir -p "$DIR" && chmod 700 "$DIR"
+    local out; out="$DIR/healthdash-backup-$(date +%Y%m%d-%H%M).tar"
+    (umask 077; curl -fsS --max-time 7200 -o "$out.part" "$URL/api/backup/all")
+    python3 -m healthdash restore --check "$out.part" || { rm -f "$out.part"; echo "backup from $URL failed the check"; exit 1; }
+    mv "$out.part" "$out"
+    ls -1t "$DIR"/healthdash-backup-*.tar | tail -n +$((KEEP_FULL + 1)) | while IFS= read -r old; do rm -- "$old"; done
+    echo "full backup: $out ($(du -h "$out" | cut -f1))"
 }
 
 backup_one() {   # URL DIR [PERSON]
@@ -98,5 +119,6 @@ case "${1:-}" in
     push) push ;;
     ingest) ingest ;;
     backup) backup ;;
-    *) sed -n '2,12p' "$0"; exit 1 ;;
+    archive) archive ;;
+    *) sed -n '2,14p' "$0"; exit 1 ;;
 esac

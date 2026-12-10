@@ -125,8 +125,9 @@ image GitHub shows when the repository link is shared.
   internet.
 - **It does not encrypt** the database or the stored files. Protect the machine it runs on (disk
   encryption, a user account others can't use).
-- **It is not a backup.** `deploy/sync.sh backup` copies the database and uploaded files to another
-  machine, but keeping your original documents safe is up to you.
+- **It is not a backup by itself.** It makes backups (one file with everything, from **👤 Accounts →
+  Download a backup**; see [Backups and moving](#backups-and-moving-to-a-new-computer)), but saving
+  them somewhere safe, and keeping your original documents safe, is up to you.
 - **It is not built for clinics or businesses** and makes no claim of HIPAA or any other
   compliance. It is meant for a person or a family keeping their own records.
 - **It does not keep bills or costs.** Bills and statements are kept as documents only; amounts,
@@ -177,6 +178,9 @@ and read automatically once the tools are installed.
 
 ## Install on a Mac
 
+New to GitHub? **[Getting the code](docs/GETTING-THE-CODE.md)** walks through downloading it (a ZIP,
+GitHub Desktop or `git`), installing, and updating later, with no GitHub account needed.
+
 Everything (the dashboard and reading the records) runs on the one Mac.
 
 ```bash
@@ -193,7 +197,8 @@ the Mac (macOS offers to install the command line tools the first time) is new e
   `--port` and `--title` change the port and the name shown on the page.
 - Data lives in `~/Library/Application Support/healthdash`, the log in `~/Library/Logs/healthdash.log`.
 - `python3 -m healthdash service status` and `service uninstall` (your data is kept).
-- The service runs the code from this folder, so after `git pull` run `service install` again to restart it.
+- The service runs the code from this folder, so after `git pull` (or a new ZIP) run `service install` again to restart it.
+- Back up first: **👤 Accounts → Download a backup**, or `python3 -m healthdash backup --out ~/Documents`.
 
 ## Install on Linux (a Raspberry Pi or other server)
 
@@ -213,7 +218,8 @@ On the server:
 
 1. `cp deploy/local.env.example deploy/local.env` and fill in the server login, URL and ingest IP.
 2. `deploy/install.sh` once (asks for sudo on the server), then `deploy/sync.sh push` for code
-   changes, `deploy/sync.sh ingest` for new records, `deploy/sync.sh backup` for a database copy.
+   changes, `deploy/sync.sh ingest` for new records, `deploy/sync.sh archive` for a full backup
+   ([moving a server](docs/BACKUP.md#linux-server-to-a-new-linux-server-for-example-a-new-raspberry-pi): `deploy/install.sh --no-ingest`, then `deploy/restore.sh`).
 3. Open the dashboard: the first-run setup asks whose records they are, whether to turn on sign-in,
    and where to keep the files. Sign-in starts off; to require it later, open **👤 Accounts** and
    turn it on (it makes the first account), or on the server run `python3 -m healthdash user add NAME --db <database>` then
@@ -273,6 +279,23 @@ sudo systemctl restart healthdash
 If the folder's drive isn't connected, the dashboard says so and files can't be opened or added
 until it is. The database itself stays in the data folder; `deploy/sync.sh backup` still copies
 everything.
+
+## Backups and moving to a new computer
+
+One file holds everything: every person, their records and documents, every stored file, the
+accounts and the settings. It is also how you move to a new computer. Full guide:
+**[docs/BACKUP.md](docs/BACKUP.md)**.
+
+| | Mac | Linux server (from the records computer) |
+|---|---|---|
+| Make a backup | **👤 Accounts → Download a backup**, or `python3 -m healthdash backup --out ~/Documents` | the same button, or `deploy/sync.sh archive` (into `backups/full/`) |
+| Check one | `python3 -m healthdash restore --check FILE` | the same |
+| Put it back | `service uninstall`, `python3 -m healthdash restore FILE`, `service install` | `deploy/restore.sh FILE [NAME]` |
+| New computer | get the code, `restore FILE`, `service install` | `deploy/install.sh --no-ingest`, then `deploy/restore.sh FILE` |
+
+Restore checks the whole file before changing anything, and moves what was there to a
+`before-restore-<time>` folder instead of deleting it. Backups are not encrypted: keep them on a
+disk only you can get at, with one copy away from the computer the dashboard runs on.
 
 ## Getting everything out of a patient portal
 

@@ -1592,6 +1592,11 @@ async function openAccounts(){
     <div class="acct-list" id="peoplelist"></div>
     <div class="row-actions" style="justify-content:flex-start"><button class="btn" id="addperson">＋ Add family member</button></div>
     <div id="storagebox"></div>
+    <h3>Backup</h3><div class="muted small">One file with everything on this dashboard: everyone's records and documents, the accounts and the settings.
+    Keep a copy away from this computer (a USB drive, another computer). It is not encrypted, so keep it somewhere private.
+    The same file moves the dashboard to a new computer: see “Backups and moving” in the README.</div>
+    <p class="small" id="backupinfo"></p>
+    <div class="row-actions" style="justify-content:flex-start"><a class="btn" id="dlbackup" href="/api/backup/all" download>⬇ Download a backup</a></div>
     <p class="muted small" style="margin-top:16px"><a href="#" id="rerun">Run the first-time setup again</a> (whose records, sign-in, reading scans, where files are kept)</p>`);
   $('#rerun').onclick = ev => { ev.preventDefault(); firstRun(0); };
   $('#peoplelist').innerHTML = PEOPLE.map(p => `<div><span><b>${esc(p.name)}</b>${p.id===PERSON?' <span class="tag">showing</span>':''}</span>
@@ -1604,6 +1609,7 @@ async function openAccounts(){
   });
   $('#addperson').onclick = () => addPerson();
   storagePanel();
+  backupPanel();
   if(!on){
     $('#turnon').onclick = async () => {
       const b = Object.fromEntries(new FormData($('#onf')).entries());
@@ -1672,6 +1678,15 @@ $('#person').onchange = e => {
   switchPerson(e.target.value);
 };
 // where the original records are kept (a folder on the server), with a readable sorted copy there
+async function backupPanel(){
+  const box = $('#backupinfo'); if(!box) return;
+  let b; try{ b = await api('/api/backup/info'); }catch(e){ box.textContent = ''; return; }
+  const mb = b.bytes / 1048576, size = mb >= 1024 ? (mb/1024).toFixed(1) + ' GB' : Math.max(1, Math.round(mb)) + ' MB';
+  const days = b.last ? Math.floor((Date.now() - new Date(b.last)) / 864e5) : null;
+  box.innerHTML = (b.last ? `Last downloaded ${esc(b.last.replace('T', ' at '))}` + (days > 30 ? ` <span class="tag">${days} days ago: time for a new one</span>` : '')
+                          : '<span class="tag">No backup downloaded from here yet</span>') + ` · about ${size}`;
+  $('#dlbackup').onclick = () => { setTimeout(() => { box.textContent = `Downloading (about ${size}); keep this page open until your browser says it is done.`; }, 50); };
+}
 async function storagePanel(){
   const box = $('#storagebox'); if(!box) return;
   let st; try{ st = await api('/api/storage'); }catch(e){ box.innerHTML = ''; return; }
