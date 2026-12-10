@@ -283,6 +283,10 @@ everything.
 
 ## Updating
 
+healthdash has version numbers (shown at the bottom of the page, or `python3 -m healthdash --version`).
+Each version is a [release](https://github.com/zspalding12083/healthdash/releases) with notes and a ZIP;
+[CHANGELOG.md](CHANGELOG.md) lists what each one changed.
+
 Back up, get the new code, restart, reload the page. Your records stay where they are and the
 database upgrades itself. Step by step for a Mac (ZIP, GitHub Desktop or git) and a Linux server,
 plus how to go back: **[docs/UPDATING.md](docs/UPDATING.md)**.

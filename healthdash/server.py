@@ -17,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from http.cookies import SimpleCookie
 from urllib.parse import parse_qs, urlparse
 
+from . import __version__
 from .people import MAIN, People
 from .store import KINDS, Store, ValidationError
 
@@ -293,7 +294,7 @@ def make_handler(store, files_dir, import_from, title='Health Records', uploads=
                     return self._full_backup()
                 if p == ['backup', 'info']:
                     from . import backup
-                    return self._send(200, {'last': home.get_setting('last_backup'),
+                    return self._send(200, {'last': home.get_setting('last_backup'), 'version': __version__,
                                             'bytes': backup.size(self._backup_people())})
                 if p == ['backup']:
                     if not self._importer():
@@ -664,6 +665,7 @@ def make_handler(store, files_dir, import_from, title='Health Records', uploads=
                 data = f.read()
             if name == 'index.html':
                 data = data.replace(b'__TITLE__', html.escape(title).encode())
+                data = data.replace(b'__VERSION__', __version__.encode())
             return self._send(200, data, ctype)
 
     return Handler

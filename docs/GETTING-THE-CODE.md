@@ -5,16 +5,18 @@ or to know git to use it. Pick one of the three ways below; the first is the sim
 
 > GitHub words, in plain English: a **repository** ("repo") is the project's folder online. A
 > **commit** is one saved change. **Clone** means "download a copy that can update itself";
-> **pull** means "get the latest changes". You only ever need to download; you never need to upload.
+> **pull** means "get the latest changes". A **release** is a numbered version (like 1.0.0) with
+> notes on what changed. You only ever need to download; you never need to upload.
 
 ## Way 1: download a ZIP (simplest, nothing to install)
 
-1. Open https://github.com/zspalding12083/healthdash in your browser.
-2. Click the green **Code** button, then **Download ZIP**.
-3. Open your Downloads folder and double-click `healthdash-main.zip` to unzip it.
-4. Move the `healthdash-main` folder somewhere it will stay, for example your home folder
-   (Finder → Go → Home). The dashboard runs from this folder, so don't delete it or leave it in
-   Downloads.
+1. Open https://github.com/zspalding12083/healthdash/releases in your browser.
+2. Under the top release (marked **Latest**), open **Assets** and click **Source code (zip)**.
+3. Open your Downloads folder and double-click the ZIP to unzip it. The folder is named after the
+   version, for example `healthdash-1.0.0`.
+4. Rename the folder to `healthdash` and move it somewhere it will stay, for example your home
+   folder (Finder → Go → Home). The dashboard runs from this folder, so don't delete it or leave it
+   in Downloads.
 5. Open **Terminal** (Applications → Utilities → Terminal) and go into the folder. Type `cd `
    (with a space), drag the folder from Finder onto the Terminal window, and press Return.
 6. Follow **Install on a Mac** in the [README](../README.md#install-on-a-mac):
@@ -27,8 +29,9 @@ or to know git to use it. Pick one of the three ways below; the first is the sim
 
    Then open http://127.0.0.1:9380.
 
-**Updating later (ZIP):** make a backup first (see below), download a new ZIP the same way, unzip
-it, and replace the old folder with the new one, keeping the **same folder name and place**. Then
+**Updating later (ZIP):** make a backup first (see below), download the newest release's ZIP the
+same way, unzip it, rename the old folder (to `healthdash-old`, to keep it until the new one works),
+and put the new one in its place with the **same name** (`healthdash`). Then
 in Terminal, in that folder, run `python3 -m healthdash service install` again to restart it. Your
 records are not in this folder (they are in `~/Library/Application Support/healthdash`), so replacing
 it doesn't touch them.
@@ -80,11 +83,12 @@ Terminal: `python3 -m healthdash backup --out ~/Documents`. See
 
 | What you see | What to do |
 |---|---|
+| Which version do I have? | The bottom of the dashboard page says, or run `python3 -m healthdash --version`. [CHANGELOG.md](../CHANGELOG.md) says what each version changed. |
 | `No module named healthdash` | Terminal isn't in the project folder. Run `cd ` and drag the folder in again (it is the folder that has `README.md` and a `healthdash` folder in it). |
 | `brew: command not found` | Install Homebrew from https://brew.sh first (one command it shows you), then open a new Terminal window. |
 | `xcrun: error: invalid active developer path` | Run `xcode-select --install`, click Install, then try again. |
 | The page doesn't open after an update | Run `python3 -m healthdash service status`; if it isn't running, `python3 -m healthdash service install`. The log is `~/Library/Logs/healthdash.log`. |
-| The folder is called `healthdash-main` one time and `healthdash` another | Either is fine, but keep the same one: the background service remembers the folder it was installed from. If you moved or renamed it, run `service install` from the new place. |
+| The folder is called `healthdash-1.0.0` or `healthdash-main` one time and `healthdash` another | Any name works, but keep the same one: the background service remembers the folder it was installed from. If you moved or renamed it, run `service install` from the new place. |
 
 ## Found a problem or have an idea?
 

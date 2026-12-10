@@ -286,3 +286,18 @@ so a saved copy keeps the rule).
   saved summaries again.
 - **Another part of the printed summary**: a section in `report.SECTIONS` and `build()`, and its
   checkbox in `REPORT_SECTIONS` in `index.html`.
+
+## Releasing a version
+
+The version is `__version__` in `healthdash/__init__.py`. It is shown at the bottom of the page and by
+`python3 -m healthdash --version`, and written into every backup's manifest; `backup.restore` refuses
+a backup made by a newer version. To release one:
+
+1. Raise `__version__`: the last number for fixes, the middle one for new features, the first only
+   when updating needs more than the usual steps.
+2. Add a section at the top of `CHANGELOG.md` with the date and what changed, in plain words. Mark
+   anything to do beyond the usual update steps with **Before updating**.
+3. Run the tests, commit, and tag the commit: `git tag -a v1.1.0 -m "healthdash 1.1.0"`.
+4. Push the commit and the tag, then make a GitHub release from the tag with that version's
+   changelog section as its notes: `gh release create v1.1.0 --title "healthdash 1.1.0" --notes-file NOTES.md`.
+   GitHub adds the source ZIP itself.

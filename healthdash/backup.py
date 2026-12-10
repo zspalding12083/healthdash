@@ -37,6 +37,7 @@ import tarfile
 import tempfile
 import time
 
+from . import __version__
 from .store import KINDS, ValidationError
 
 ROOT = 'healthdash-backup'
@@ -152,7 +153,7 @@ def write(out, people, progress=None):
                         continue        # deleted on the dashboard while the backup ran
                     if progress:
                         progress(len(entries))
-            manifest = {'format': FORMAT, 'program': 'healthdash', 'created': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+            manifest = {'format': FORMAT, 'program': 'healthdash', 'version': __version__, 'created': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
                         'people': [{'id': p['id'], 'name': p.get('name') or p['id']} for p in people],
                         'files': entries}
             data = json.dumps(manifest, indent=1, sort_keys=True).encode()
@@ -279,11 +280,26 @@ def read(archive, dest=None):
             mine = [v for k, v in seen.items() if k.startswith(base + '/files/')]
             people.append({'id': pid, 'name': names.get(pid) or pid, 'files': len(mine),
                            'bytes': sum(v['size'] for v in mine), 'documents': docs})
-        return {'created': manifest.get('created'), 'people': people, 'files': sum(p['files'] for p in people),
+        version = manifest.get('version') if isinstance(manifest.get('version'), str) else None
+        return {'created': manifest.get('created'), 'version': version, 'people': people, 'files': sum(p['files'] for p in people),
                 'bytes': sum(v['size'] for v in seen.values())}
     finally:
         if dest is None:
             shutil.rmtree(work, ignore_errors=True)
+
+
+def _vkey(v):
+    """'1.2.10' -> (1, 2, 10), for comparing versions; None if it isn't one."""
+    try:
+        return tuple(int(x) for x in v.split('.'))
+    except (AttributeError, ValueError):
+        return None
+
+
+def newer_than_me(version):
+    """Was a backup made by a newer healthdash than this one?"""
+    theirs, mine = _vkey(version), _vkey(__version__)
+    return bool(theirs and mine and theirs > mine)
 
 
 def human(n):
@@ -295,7 +311,8 @@ def human(n):
 
 def describe(info):
     """Lines saying what a backup holds."""
-    out = [f"Backup made {info['created'] or '(date unknown)'}: {info['files']} files, {human(info['bytes'])} in all."]
+    made = f" by healthdash {info['version']}" if info.get('version') else ''
+    out = [f"Backup made {info['created'] or '(date unknown)'}{made}: {info['files']} files, {human(info['bytes'])} in all."]
     for p in info['people']:
         out.append(f"  {p['name']} ({p['id']}): {p['documents']} documents, {p['files']} stored files ({human(p['bytes'])})")
     return out
@@ -330,6 +347,9 @@ def restore(archive, db, files, yes=False, ask=input, check=False, out=print):
         for line in describe(info):
             out(line)
         out('The backup is complete and every file in it checks out.')
+        if newer_than_me(info.get('version')):
+            out(f"It was made by a newer healthdash ({info['version']}) than this one ({__version__}): "
+                'update this copy before restoring it.')
         return 0
     db, files = os.path.abspath(db), os.path.abspath(files)
     state = os.path.dirname(db)
@@ -341,6 +361,10 @@ def restore(archive, db, files, yes=False, ask=input, check=False, out=print):
         info = read(src, stage)
         for line in describe(info):
             out(line)
+        if newer_than_me(info.get('version')):
+            raise BackupError(f"This backup was made by healthdash {info['version']}, newer than this copy "
+                              f"({__version__}), and this copy may not be able to read it. Update healthdash "
+                              'first (docs/UPDATING.md), then restore. Nothing was changed.')
         if _has_data(db, files, state):
             out(f'The dashboard at {state} already has records. They will be moved to '
                 f'{os.path.join(state, "before-restore-" + stamp)} (not deleted).')

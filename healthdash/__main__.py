@@ -21,6 +21,8 @@ import sys
 def main(argv=None):
     """Command line: `python3 -m healthdash serve|ingest|organize|users|keys|check|wipe|service ...`."""
     ap = argparse.ArgumentParser(prog='healthdash')
+    from . import __version__
+    ap.add_argument('--version', action='version', version=f'healthdash {__version__}')
     sub = ap.add_subparsers(dest='cmd', required=True)
 
     s = sub.add_parser('serve', help='run the dashboard')

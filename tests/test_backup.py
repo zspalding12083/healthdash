@@ -13,6 +13,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from unittest import mock
 
+import healthdash
 from healthdash import auth as authmod
 from healthdash import backup
 from healthdash.auth import Auth
@@ -168,6 +169,22 @@ class BackupTests(unittest.TestCase):
                            os.path.join(new, 'files'), out=self.out.append)
         self.assertFalse(os.path.exists(os.path.join(new, 'health.db')))    # nothing put in place
 
+    def test_a_backup_says_which_version_made_it_and_a_newer_one_is_refused(self):
+        path = self.make()
+        self.assertEqual(backup.read(path)['version'], healthdash.__version__)
+        self.assertIn(f'by healthdash {healthdash.__version__}', backup.describe(backup.read(path))[0])
+        new = os.path.join(self.tmp.name, 'new')
+        with mock.patch.object(backup, '__version__', '0.9.0'):
+            self.assertEqual(backup.restore(path, '', '', check=True, out=self.out.append), 0)
+            self.assertIn('newer healthdash', self.out[-1])
+            with self.assertRaises(backup.BackupError) as e:
+                backup.restore(path, os.path.join(new, 'health.db'), os.path.join(new, 'files'), out=self.out.append)
+            self.assertIn('Update healthdash', str(e.exception))
+        self.assertFalse(os.path.exists(os.path.join(new, 'health.db')))
+        for older in ('1.0', '0.0.1', None, 'dev'):
+            self.assertFalse(backup.newer_than_me(older))
+        self.assertTrue(backup.newer_than_me('99.0.0'))
+
 
 class BackupServerTests(unittest.TestCase):
     def setUp(self):
@@ -196,6 +213,16 @@ class BackupServerTests(unittest.TestCase):
         info = backup.read(io.BytesIO(data))
         self.assertEqual([p['id'] for p in info['people']], ['main', 'sam'])
         self.assertTrue(self.st.get_setting('last_backup'))
+
+    def test_the_page_and_the_command_line_show_the_version(self):
+        with urllib.request.urlopen(self.url + '/') as r:
+            self.assertIn(f'version {healthdash.__version__}'.encode(), r.read())
+        with urllib.request.urlopen(self.url + '/api/backup/info') as r:
+            self.assertEqual(json.load(r)['version'], healthdash.__version__)
+        from healthdash.__main__ import main
+        with mock.patch('sys.stdout', new_callable=io.StringIO) as so, self.assertRaises(SystemExit):
+            main(['--version'])
+        self.assertEqual(so.getvalue().strip(), f'healthdash {healthdash.__version__}')
 
     def test_needs_sign_in_when_it_is_on(self):
         self.auth.set_required(True)
